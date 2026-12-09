@@ -1,7 +1,8 @@
 # Skilliks AI: the plan
 
-Started 2026-12-09. Status: specification received and adopted; the discovery questionnaire
-is drafted as data; no application yet.
+Started 2026-12-09. Status: Phase 0 approved; Phase 1 (the whole schema, the MCP tool surface,
+the action manifest, the registration file, the first build specs) is written and awaits the
+owner's approval. No PHP yet: the builder's order forbids it before that approval.
 
 ## The authority
 
@@ -104,7 +105,7 @@ screens.
 | | Milestone | Exit evidence | State |
 |---|---|---|---|
 | M0 | Inspect the platform: adapter inventory, decisions on stack, storage, sign-on, jobs | [m0-platform-inventory.md](m0-platform-inventory.md) | inventory done 2026-12-09; decisions A to E with the owner; sibling schemas not yet surveyed |
-| M1 | Core foundations: installable application, identity and scopes, projects and roles, revisions, audit, My Work | AT-01, AT-04 | Phase 0 approved; Phase 1 (schema, tool surface, action manifest) in progress |
+| M1 | Core foundations: installable application, identity and scopes, projects and roles, revisions, audit, My Work | AT-01, AT-04 | Phase 0 approved. Phase 1 written, awaiting approval: [design](skilliks-design.md), [tool surface](skilliks-mcp-tool-surface.md), [action manifest](skilliks-action-manifest.md), [build specs](build-specs/) |
 | M2 | Discovery: questionnaire, decisions, Charter and Blueprint, application inventory, installation plan | AT-02, AT-03 | |
 | M3 | Delivery: backlog, dependencies, iterations, evidence, approval gates, release records | AT-05 to AT-10, AT-20 | |
 | M4 | Agents: coordinator and module assignments, a real inference adapter, policy, scoped tools | AT-11, AT-12, AT-22 | blocked on a model key for the development kernel |
@@ -113,6 +114,26 @@ screens.
 
 Done before the specification arrived: the repository, the validator, the development kernel
 and the two builder plugins on the build host.
+
+## Where the build stands (builder phases inside M1)
+
+| Builder phase | What | State |
+|---|---|---|
+| 0 | Memory model, questions, slice order, kernel fit | approved 2026-12-09 |
+| 1 | The entire schema (`db/`, 17 migrations, 90 tables, `tests/phase1/run.sh`), the tool surface, the action manifest, `maludb-os.json`, `os/expert.md`, build specs for slices 0 to 4 | **written; awaits the owner** |
+| 2 | Sign-on, the shell, health, idempotent install (slice 0) | after Phase 1 is approved |
+| 3 | Slices 1 to 4 (M1), then 5 onward | |
+| 4 | The two MCP servers and the kernel wiring | |
+
+The kernel's installer already reads the draft registration: `app_install.php plan` on the
+development kernel lists the 17 migrations, scope kind `none` and the expert with its tools,
+and reports only what is not built yet. It would serve the application at
+`skilliks.<domain>`, so `skilliks.skilliks.ai` on skilliks.ai.
+
+**A deviation, stated:** the builder asks for a build spec for every planned slice before
+Phase 1 closes. Specs exist for the five M1 slices (0 to 4). The specs for slices 5 to 15 are
+written at the start of M2 and M3, against a shell and an exemplar that then exist; writing
+them now would be writing them blind.
 
 ## Open questions for the owner
 
@@ -137,3 +158,7 @@ my recommendation there. The owner said "please begin" on 2026-12-09 without ans
    nobody else at the customer is invited until the System Owner has signed in.
 8. **The questionnaire, the decisions and the readiness checks in `methodology/`** await the
    owner's review.
+9. **Phase 1** awaits approval, with the six choices listed in section 5 of
+   [the design](skilliks-design.md).
+10. **The host name.** A catalog key of `skilliks` on the domain skilliks.ai gives
+    `skilliks.skilliks.ai`. Acceptable, or should the application answer on another label there?

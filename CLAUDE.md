@@ -28,6 +28,18 @@ continuous improvement.
 - **The questions, decisions and readiness checks are a draft** the owner has not reviewed.
 - **Test:** `python3 -m unittest discover -s tests`. A new validator rule gets a test in
   `tests/test_methodology.py` that breaks the shipped methodology in that one way.
+- **The build follows `htmx-php-builder`'s fixed order**, with an owner checkpoint after each
+  phase; `docs/plan.md` ("Where the build stands") says which phase is open. Catalog key
+  `skilliks`; design in `docs/skilliks-design.md`; every screen and action in
+  `docs/skilliks-action-manifest.md`; every read tool in `docs/skilliks-mcp-tool-surface.md`;
+  one build spec per slice in `docs/build-specs/`.
+- **The schema is approved as a whole** (`db/`, 17 migrations). Changing it during a slice is
+  exceptional and needs the owner's word. `tests/phase1/run.sh` loads it into a scratch
+  database (needs sudo to postgres) and checks the rules it enforces; run it after any change
+  to `db/`. Every table's provenance (reuse or new) is in its migration's header.
+- **Three things are never bypassed in code:** every query goes through a membership
+  (`skilliks_in_project`, `skilliks_can`); an approval is written only by `record_approval`
+  against the revision shown; a status changes only through its transition function.
 - GitHub: `maludb/maluos-skilliks-ai`, public. Nothing goes under `github.com/maluos` (not
   ours). `docs/claude-log/` is session transcripts and is not committed.
 

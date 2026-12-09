@@ -19,17 +19,24 @@ It runs in two modes from one codebase:
 | [docs/maluos-implementation-manager.md](docs/maluos-implementation-manager.md) | The build specification: requirements, acceptance tests AT-01 to AT-22, milestones M0 to M6 |
 | [docs/plan.md](docs/plan.md) | Where the build stands, the owner's decisions, the open questions |
 | [docs/methodology-format.md](docs/methodology-format.md) | The format of the seed data in `methodology/` |
+| [docs/phase0-memory-model.md](docs/phase0-memory-model.md) | What the application remembers, the questions it answers, the build order |
+| [docs/skilliks-design.md](docs/skilliks-design.md) | The schema: every table, its provenance, the rules the database enforces |
+| [docs/skilliks-mcp-tool-surface.md](docs/skilliks-mcp-tool-surface.md) · [docs/skilliks-action-manifest.md](docs/skilliks-action-manifest.md) | Every read tool, screen and action |
+| [docs/m0-platform-inventory.md](docs/m0-platform-inventory.md) | What the MaluOS kernel provides, and what the application must own |
 
-**Status (2026-12-09):** specification received; the discovery questionnaire is drafted as
-data. There is no application yet. See [docs/plan.md](docs/plan.md).
+**Status (2026-12-09):** the design is written: the whole schema, the tool surface and the
+action manifest. There is no application code yet. See [docs/plan.md](docs/plan.md).
 
 ## What is here
 
 ```
+db/             the schema: 17 migrations, loaded in order by the kernel's installer
+maludb-os.json  the registration the kernel installs from
+os/expert.md    the Implementation Coordinator's job description
 methodology/    the discovery questionnaire, its decisions, the project phases, the Definition of Done
 skilliks/       the loader and validator
 bin/skilliks    validate the methodology, print it
-tests/          python3 -m unittest discover -s tests
+tests/          python3 -m unittest discover -s tests; tests/phase1/run.sh (the schema's rules)
 docs/           the methodology, the specification, the plan
 ```
 

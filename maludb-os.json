@@ -1,0 +1,256 @@
+{
+  "schema": "maludb-os.application/1",
+  "catalog_key": "skilliks",
+  "name": "Skilliks AI",
+  "description": "The MaluOS Implementation Manager: discovery, the Charter and Blueprint, one backlog, iterations, evidence, version-bound approvals and releases for a MaluOS implementation, from before the installation exists into continuous improvement.",
+  "business_area": "Operations",
+  "category": "other",
+  "icon": "feather-compass",
+  "version": "0.1.0",
+  "criticality": "high",
+  "vhost": {
+    "label": "skilliks",
+    "document_root": "html",
+    "internal_port_env": "APP_INTERNAL_PORT"
+  },
+  "database": {
+    "suffix": "skilliks",
+    "migrations": "db",
+    "roles": {
+      "rw": "skilliks_rw",
+      "records_ro": "skilliks_records_ro",
+      "activity_ro": "skilliks_activity_ro"
+    }
+  },
+  "env": {
+    "required": [
+      "APP_NAME",
+      "APP_URL",
+      "DB_HOST",
+      "DB_PORT",
+      "DB_NAME",
+      "DB_USER",
+      "DB_PASSWORD",
+      "MCP_RECORDS_DB_USER",
+      "MCP_RECORDS_DB_PASSWORD",
+      "MCP_ACTIVITY_DB_USER",
+      "MCP_ACTIVITY_DB_PASSWORD",
+      "MCP_RECORDS_PORT",
+      "MCP_ACTIVITY_PORT",
+      "APP_INTERNAL_PORT",
+      "ACTION_TOKEN_KEY",
+      "ACTIONS_RELAY_KEY",
+      "OS_APPLICATION_TOKEN",
+      "OS_INTERNAL_URL",
+      "OS_LAUNCHER_URL",
+      "APP_KEY",
+      "MALUDB_API_URL",
+      "MALUDB_API_TOKEN"
+    ],
+    "optional": [
+      "MALUMAIL_API_KEY",
+      "MAIL_FROM",
+      "MAIL_FROM_NAME",
+      "SKILLIKS_MODE",
+      "STORAGE_ROOT",
+      "INSTANCE_KEY_PATH"
+    ]
+  },
+  "services": [
+    "deploy/skilliks-records-mcp.service",
+    "deploy/skilliks-activity-mcp.service",
+    "deploy/skilliks-activity-ingest.service",
+    "deploy/skilliks-activity-ingest.timer",
+    "deploy/skilliks-directory-sync.service",
+    "deploy/skilliks-directory-sync.timer",
+    "deploy/skilliks-outbox.service",
+    "deploy/skilliks-outbox.timer"
+  ],
+  "endpoints": [
+    {
+      "name": "Records MCP",
+      "kind": "mcp",
+      "path": "/mcp/records",
+      "port_env": "MCP_RECORDS_PORT",
+      "auth_kind": "bearer",
+      "agent_reachable": true,
+      "mcp_surface_version": "1.0"
+    },
+    {
+      "name": "Activity MCP",
+      "kind": "mcp",
+      "path": "/mcp/activity",
+      "port_env": "MCP_ACTIVITY_PORT",
+      "auth_kind": "bearer",
+      "agent_reachable": true,
+      "mcp_surface_version": "1.0"
+    },
+    {
+      "name": "Web UI",
+      "kind": "ui",
+      "path": "/",
+      "auth_kind": "none",
+      "agent_reachable": false
+    },
+    {
+      "name": "Health",
+      "kind": "http_api",
+      "path": "/api/v1/health",
+      "auth_kind": "none",
+      "agent_reachable": false
+    },
+    {
+      "name": "Callbacks and handoff API",
+      "kind": "http_api",
+      "path": "/api/v1",
+      "auth_kind": "bearer",
+      "agent_reachable": false
+    }
+  ],
+  "actions": {
+    "manifest": "docs/skilliks-action-manifest.md",
+    "registry": "mcp/action_registry.json",
+    "base_url_env": "APP_INTERNAL_PORT"
+  },
+  "skills": [],
+  "sso": {
+    "path": "/sso",
+    "logout_path": "/sso/logout"
+  },
+  "directory": {
+    "reads": true,
+    "writes": false
+  },
+  "assistant": {
+    "command_bar": true,
+    "agent": "expert"
+  },
+  "agents": [
+    {
+      "key": "expert",
+      "job_description": "os/expert.md",
+      "access_capability": "write",
+      "tool_grants": {
+        "Records MCP": [
+          "my_work",
+          "find_organizations",
+          "find_projects",
+          "get_project",
+          "get_project_context",
+          "project_roles",
+          "find_people",
+          "list_open_questions",
+          "get_question",
+          "find_decisions",
+          "get_decision",
+          "get_charter",
+          "get_blueprint",
+          "blueprint_drift",
+          "find_modules",
+          "installation_status",
+          "list_backlog",
+          "get_backlog_item",
+          "item_readiness",
+          "find_iterations",
+          "get_iteration",
+          "evidence_for",
+          "stale_approvals",
+          "find_releases",
+          "get_release",
+          "launch_readiness",
+          "get_module_guide",
+          "agent_runs",
+          "pending_proposals",
+          "transfer_status",
+          "records_search",
+          "find_members"
+        ],
+        "Activity MCP": [
+          "record_history",
+          "first_mention",
+          "time_in_state",
+          "unseen_requests",
+          "project_activity",
+          "proposal_outcomes",
+          "refused_actions",
+          "activity_search"
+        ],
+        "Actions MCP": [
+          "agent_run_report",
+          "evidence_attach",
+          "message_post",
+          "propose_backlog_item",
+          "propose_decision",
+          "propose_item_revision",
+          "propose_iteration_plan",
+          "propose_knowledge_update",
+          "propose_question",
+          "review_request"
+        ]
+      },
+      "skills": []
+    }
+  ],
+  "approvals": [
+    {
+      "action": "component_delete",
+      "category": "deletion"
+    },
+    {
+      "action": "environment_delete",
+      "category": "deletion"
+    },
+    {
+      "action": "system_delete",
+      "category": "deletion"
+    },
+    {
+      "action": "integration_delete",
+      "category": "deletion"
+    },
+    {
+      "action": "attachment_delete",
+      "category": "deletion"
+    },
+    {
+      "action": "organization_update",
+      "category": "other"
+    },
+    {
+      "action": "project_update",
+      "category": "other"
+    },
+    {
+      "action": "answer_save",
+      "category": "other"
+    },
+    {
+      "action": "module_save",
+      "category": "other"
+    },
+    {
+      "action": "module_drop",
+      "category": "other"
+    },
+    {
+      "action": "component_save",
+      "category": "other"
+    },
+    {
+      "action": "environment_save",
+      "category": "other"
+    },
+    {
+      "action": "system_save",
+      "category": "other"
+    },
+    {
+      "action": "integration_save",
+      "category": "other"
+    },
+    {
+      "action": "item_dispose",
+      "category": "other"
+    }
+  ]
+}
