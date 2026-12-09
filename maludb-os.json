@@ -171,6 +171,7 @@
           "activity_search"
         ],
         "Actions MCP": [
+          "agent_assign",
           "agent_run_report",
           "evidence_attach",
           "message_post",
@@ -188,26 +189,6 @@
   ],
   "approvals": [
     {
-      "action": "component_delete",
-      "category": "deletion"
-    },
-    {
-      "action": "environment_delete",
-      "category": "deletion"
-    },
-    {
-      "action": "system_delete",
-      "category": "deletion"
-    },
-    {
-      "action": "integration_delete",
-      "category": "deletion"
-    },
-    {
-      "action": "attachment_delete",
-      "category": "deletion"
-    },
-    {
       "action": "organization_update",
       "category": "other"
     },
@@ -217,14 +198,6 @@
     },
     {
       "action": "answer_save",
-      "category": "other"
-    },
-    {
-      "action": "module_save",
-      "category": "other"
-    },
-    {
-      "action": "module_drop",
       "category": "other"
     },
     {
@@ -244,8 +217,36 @@
       "category": "other"
     },
     {
+      "action": "component_delete",
+      "category": "deletion"
+    },
+    {
+      "action": "environment_delete",
+      "category": "deletion"
+    },
+    {
+      "action": "system_delete",
+      "category": "deletion"
+    },
+    {
+      "action": "integration_delete",
+      "category": "deletion"
+    },
+    {
+      "action": "module_save",
+      "category": "other"
+    },
+    {
+      "action": "module_drop",
+      "category": "other"
+    },
+    {
       "action": "item_dispose",
       "category": "other"
+    },
+    {
+      "action": "attachment_delete",
+      "category": "deletion"
     }
   ]
 }
