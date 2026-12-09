@@ -91,6 +91,11 @@ each step; the owner has not reviewed them.
    new MaluOS for it once there is a working version. Consultants are then signed in by its
    kernel, as on any installation; the application carries no accounts of its own. Until then
    the application is developed and proven on a development installation.
+8. **Tenants are enrolled by hand** on skilliks.ai; no self-service sign-up for now.
+9. **After the move everyone works on the client's installation**: the client's people sign in
+   there alongside the consultant. Decision 5 (only the consultant answers) describes
+   skilliks.ai, where the client's people have no sign-in.
+10. **The repository is public.**
 
 ### What follows from them
 
@@ -104,13 +109,14 @@ each step; the owner has not reviewed them.
   registry, sign-offs and sprints export to one file and import into another installation,
   keeping ids. After the move the skilliks.ai copy is closed or read-only, never a second
   live copy.
-- **Sign-off is recorded, not performed:** the consultant records that the approver signed
-  off, when, and how (a meeting, an email), since the approver does not sign in.
+- **Sign-off is recorded on skilliks.ai, performed on the client's installation:** on
+  skilliks.ai the consultant records that the approver signed off, when, and how (a meeting, an
+  email), since the approver does not sign in. After the move the approver signs off in person.
+- **People become users at the move:** the registry's people (project owner, module owners,
+  experts) are matched to the client installation's directory on import, and their project
+  roles decide what each may do: a module owner accepts their module's sprint work, the
+  approver signs off phases.
 
 ## Open questions for the owner
 
-1. **Who creates a tenant?** Self-service sign-up on skilliks.ai, or we enrol each consulting
-   firm by hand? *Recommendation:* by hand first.
-2. **After the move,** who works in the project on the client's installation: the consultant
-   only (as before), or the client's people too now that they have sign-in?
-3. **Visibility.** The repository is private; the siblings are mostly public.
+None at present. The survey questions in `methodology/` still await the owner's review.
