@@ -1,0 +1,133 @@
+{
+  "claims": {
+    "1": {
+      "display_name": "Ada Admin",
+      "email": "ada@example.invalid",
+      "business_role": "super_admin",
+      "is_external": false,
+      "status": "active",
+      "departments": [],
+      "capability": "admin",
+      "role": "skilliks_admin",
+      "roles": [
+        "skilliks_admin"
+      ],
+      "rights": [],
+      "scopes": [],
+      "scope": null
+    },
+    "2": {
+      "display_name": "Carl Consultant",
+      "email": "carl@example.invalid",
+      "business_role": "user",
+      "is_external": false,
+      "status": "active",
+      "departments": [],
+      "capability": "write",
+      "role": "consultant",
+      "roles": [
+        "participant",
+        "consultant"
+      ],
+      "rights": [],
+      "scopes": [],
+      "scope": null
+    },
+    "3": {
+      "display_name": "Alice Owner",
+      "email": "alice@acme.invalid",
+      "business_role": "user",
+      "is_external": true,
+      "status": "active",
+      "departments": [],
+      "capability": "write",
+      "role": "participant",
+      "roles": [
+        "participant"
+      ],
+      "rights": [],
+      "scopes": [],
+      "scope": null
+    },
+    "4": {
+      "display_name": "Bob Other",
+      "email": "bob@bolt.invalid",
+      "business_role": "user",
+      "is_external": true,
+      "status": "active",
+      "departments": [],
+      "capability": "write",
+      "role": "participant",
+      "roles": [
+        "participant"
+      ],
+      "rights": [],
+      "scopes": [],
+      "scope": null
+    },
+    "9": {
+      "display_name": "Nora Nogrant",
+      "email": "nora@example.invalid",
+      "business_role": "user",
+      "is_external": false,
+      "status": "active",
+      "departments": [],
+      "capability": null,
+      "role": null,
+      "roles": [],
+      "rights": [],
+      "scopes": [],
+      "scope": null
+    }
+  },
+  "feed": {
+    "schema": "os.directory-changes/1",
+    "since": null,
+    "next": "2026-01-01T00:00:00.000000Z",
+    "full": true,
+    "members": [],
+    "departments": [],
+    "memberships": [],
+    "deleted_departments": [],
+    "scopes": [],
+    "access": [
+      {
+        "member_id": 1,
+        "role": "skilliks_admin",
+        "roles": [
+          "skilliks_admin"
+        ],
+        "capability": "admin",
+        "scopes": []
+      },
+      {
+        "member_id": 2,
+        "role": "consultant",
+        "roles": [
+          "participant",
+          "consultant"
+        ],
+        "capability": "write",
+        "scopes": []
+      },
+      {
+        "member_id": 3,
+        "role": "participant",
+        "roles": [
+          "participant"
+        ],
+        "capability": "write",
+        "scopes": []
+      },
+      {
+        "member_id": 4,
+        "role": "participant",
+        "roles": [
+          "participant"
+        ],
+        "capability": "write",
+        "scopes": []
+      }
+    ]
+  }
+}

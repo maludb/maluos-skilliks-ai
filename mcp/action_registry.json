@@ -1,0 +1,4800 @@
+{
+    "generated_from": "docs/business-os-action-manifest.md",
+    "generated_at": "2026-12-09T19:53:02+00:00",
+    "screens": {
+        "my-work": {
+            "screen": "my-work",
+            "url": "/",
+            "section": "My Work and the installation",
+            "when": "what is waiting for them across projects: questions, decisions, reviews, tests, authorizations, blocked responsibilities, upcoming iteration and release activity, each with why it matters",
+            "params": [],
+            "built": true,
+            "stub": false
+        },
+        "notification-list": {
+            "screen": "notification-list",
+            "url": "/notifications",
+            "section": "My Work and the installation",
+            "when": "their inbox",
+            "params": [],
+            "built": false,
+            "stub": true
+        },
+        "organization-list": {
+            "screen": "organization-list",
+            "url": "/organizations",
+            "section": "My Work and the installation",
+            "when": "the customer organizations they belong to",
+            "params": [],
+            "built": false,
+            "stub": true
+        },
+        "organization-add": {
+            "screen": "organization-add",
+            "url": "/organizations/new",
+            "section": "My Work and the installation",
+            "when": "to enrol a customer organization",
+            "params": [],
+            "built": false,
+            "stub": false
+        },
+        "organization-view": {
+            "screen": "organization-view",
+            "url": "/organizations/{organization}",
+            "section": "My Work and the installation",
+            "when": "an organization: its projects and its people",
+            "params": [],
+            "built": false,
+            "stub": false
+        },
+        "project-add": {
+            "screen": "project-add",
+            "url": "/organizations/{organization}/projects/new",
+            "section": "My Work and the installation",
+            "when": "to start a project",
+            "params": [],
+            "built": false,
+            "stub": false
+        },
+        "settings": {
+            "screen": "settings",
+            "url": "/settings",
+            "section": "My Work and the installation",
+            "when": "the installation's settings: mode, name, defaults",
+            "params": [],
+            "built": true,
+            "stub": false
+        },
+        "tokens": {
+            "screen": "tokens",
+            "url": "/settings/tokens",
+            "section": "My Work and the installation",
+            "when": "their own access tokens for the two MCP servers",
+            "params": [],
+            "built": true,
+            "stub": false
+        },
+        "health": {
+            "screen": "health",
+            "url": "/settings/health",
+            "section": "My Work and the installation",
+            "when": "migrations, queues, failed tasks",
+            "params": [],
+            "built": true,
+            "stub": false
+        },
+        "project-view": {
+            "screen": "project-view",
+            "url": "/p/{project}",
+            "section": "Project, people and authority",
+            "when": "the Overview: phase, readiness checks, what is waiting on whom, the active iteration, launch readiness",
+            "params": [],
+            "built": false,
+            "stub": false
+        },
+        "project-edit": {
+            "screen": "project-edit",
+            "url": "/p/{project}/edit",
+            "section": "Project, people and authority",
+            "when": "to change the project's name, cadence or timezone",
+            "params": [],
+            "built": false,
+            "stub": false
+        },
+        "project-people": {
+            "screen": "project-people",
+            "url": "/p/{project}/people",
+            "section": "Project, people and authority",
+            "when": "who holds which role, for which module; delegations; people named but not yet invited",
+            "params": [],
+            "built": false,
+            "stub": false
+        },
+        "membership-add": {
+            "screen": "membership-add",
+            "url": "/p/{project}/people/new",
+            "section": "Project, people and authority",
+            "when": "to give someone a role on the project",
+            "params": [],
+            "built": false,
+            "stub": false
+        },
+        "delegation-add": {
+            "screen": "delegation-add",
+            "url": "/p/{project}/delegations/new",
+            "section": "Project, people and authority",
+            "when": "to lend one of their capabilities for a period",
+            "params": [],
+            "built": false,
+            "stub": false
+        },
+        "project-phase": {
+            "screen": "project-phase",
+            "url": "/p/{project}/phase",
+            "section": "Project, people and authority",
+            "when": "to move the project to its next phase, seeing each readiness check",
+            "params": [],
+            "built": false,
+            "stub": false
+        },
+        "project-activity": {
+            "screen": "project-activity",
+            "url": "/p/{project}/activity",
+            "section": "Project, people and authority",
+            "when": "what happened in the project, or the history of one record",
+            "params": [],
+            "built": false,
+            "stub": false
+        },
+        "review-view": {
+            "screen": "review-view",
+            "url": "/p/{project}/reviews/{review}",
+            "section": "Reviews and approvals (shared by every approvable record)",
+            "when": "to see what they are asked to decide: the exact revision, what changed since the last approved one, the evidence, and why it matters",
+            "params": [],
+            "built": false,
+            "stub": false
+        },
+        "approval-history": {
+            "screen": "approval-history",
+            "url": "/p/{project}/approvals",
+            "section": "Reviews and approvals (shared by every approvable record)",
+            "when": "the approval history of the project or of one record, with stale approvals marked",
+            "params": [],
+            "built": false,
+            "stub": false
+        },
+        "discovery": {
+            "screen": "discovery",
+            "url": "/p/{project}/discovery",
+            "section": "Discovery and Blueprint",
+            "when": "the questionnaire by area: progress, what is unanswered, what is required",
+            "params": [],
+            "built": false,
+            "stub": false
+        },
+        "discovery-area": {
+            "screen": "discovery-area",
+            "url": "/p/{project}/discovery/{area}",
+            "section": "Discovery and Blueprint",
+            "when": "to answer one area's questions and see the decisions they lead to",
+            "params": [],
+            "built": false,
+            "stub": false
+        },
+        "question-view": {
+            "screen": "question-view",
+            "url": "/p/{project}/questions/{question}",
+            "section": "Discovery and Blueprint",
+            "when": "one question's answer history, sources and review",
+            "params": [],
+            "built": false,
+            "stub": false
+        },
+        "decision-list": {
+            "screen": "decision-list",
+            "url": "/p/{project}/decisions",
+            "section": "Discovery and Blueprint",
+            "when": "decisions by status, and what awaits whom",
+            "params": [],
+            "built": false,
+            "stub": false
+        },
+        "decision-view": {
+            "screen": "decision-view",
+            "url": "/p/{project}/decisions/{decision}",
+            "section": "Discovery and Blueprint",
+            "when": "one decision: options, recommendation, the answers it rests on, its approvals",
+            "params": [],
+            "built": false,
+            "stub": false
+        },
+        "decision-edit": {
+            "screen": "decision-edit",
+            "url": "/p/{project}/decisions/{decision}/edit",
+            "section": "Discovery and Blueprint",
+            "when": "to draft or revise a decision",
+            "params": [],
+            "built": false,
+            "stub": false
+        },
+        "charter-view": {
+            "screen": "charter-view",
+            "url": "/p/{project}/charter",
+            "section": "Discovery and Blueprint",
+            "when": "the Charter: the approved version and the draft, with what differs",
+            "params": [],
+            "built": false,
+            "stub": false
+        },
+        "charter-edit": {
+            "screen": "charter-edit",
+            "url": "/p/{project}/charter/edit",
+            "section": "Discovery and Blueprint",
+            "when": "to revise the Charter",
+            "params": [],
+            "built": false,
+            "stub": false
+        },
+        "blueprint-view": {
+            "screen": "blueprint-view",
+            "url": "/p/{project}/blueprint",
+            "section": "Discovery and Blueprint",
+            "when": "the Blueprint: architecture, environments, inference, retained systems, planned beside observed",
+            "params": [],
+            "built": false,
+            "stub": false
+        },
+        "component-add": {
+            "screen": "component-add",
+            "url": "/p/{project}/blueprint/components/new",
+            "section": "Discovery and Blueprint",
+            "when": "to add a machine to the design",
+            "params": [],
+            "built": false,
+            "stub": false
+        },
+        "component-edit": {
+            "screen": "component-edit",
+            "url": "/p/{project}/blueprint/components/{component}/edit",
+            "section": "Discovery and Blueprint",
+            "when": "to change a machine",
+            "params": [],
+            "built": false,
+            "stub": false
+        },
+        "environment-add": {
+            "screen": "environment-add",
+            "url": "/p/{project}/blueprint/environments/new",
+            "section": "Discovery and Blueprint",
+            "when": "to add an environment",
+            "params": [],
+            "built": false,
+            "stub": false
+        },
+        "environment-edit": {
+            "screen": "environment-edit",
+            "url": "/p/{project}/blueprint/environments/{environment}/edit",
+            "section": "Discovery and Blueprint",
+            "when": "to change an environment",
+            "params": [],
+            "built": false,
+            "stub": false
+        },
+        "system-add": {
+            "screen": "system-add",
+            "url": "/p/{project}/blueprint/systems/new",
+            "section": "Discovery and Blueprint",
+            "when": "to add a retained system",
+            "params": [],
+            "built": false,
+            "stub": false
+        },
+        "system-edit": {
+            "screen": "system-edit",
+            "url": "/p/{project}/blueprint/systems/{system}/edit",
+            "section": "Discovery and Blueprint",
+            "when": "to change a retained system",
+            "params": [],
+            "built": false,
+            "stub": false
+        },
+        "integration-add": {
+            "screen": "integration-add",
+            "url": "/p/{project}/blueprint/integrations/new",
+            "section": "Discovery and Blueprint",
+            "when": "to describe an exchange with a retained system",
+            "params": [],
+            "built": false,
+            "stub": false
+        },
+        "integration-edit": {
+            "screen": "integration-edit",
+            "url": "/p/{project}/blueprint/integrations/{integration}/edit",
+            "section": "Discovery and Blueprint",
+            "when": "to change an exchange with a retained system",
+            "params": [],
+            "built": false,
+            "stub": false
+        },
+        "observation-add": {
+            "screen": "observation-add",
+            "url": "/p/{project}/blueprint/observations/new",
+            "section": "Discovery and Blueprint",
+            "when": "to record what was seen in an environment",
+            "params": [],
+            "built": false,
+            "stub": false
+        },
+        "module-list": {
+            "screen": "module-list",
+            "url": "/p/{project}/modules",
+            "section": "Applications and Agents",
+            "when": "the selected applications: version, owner, SME, agent, selected or verified installed, unresolved dependencies",
+            "params": [],
+            "built": false,
+            "stub": false
+        },
+        "module-add": {
+            "screen": "module-add",
+            "url": "/p/{project}/modules/new",
+            "section": "Applications and Agents",
+            "when": "to select an application",
+            "params": [],
+            "built": false,
+            "stub": false
+        },
+        "module-edit": {
+            "screen": "module-edit",
+            "url": "/p/{project}/modules/{module}/edit",
+            "section": "Applications and Agents",
+            "when": "to change a module's owner, SME or scope",
+            "params": [],
+            "built": false,
+            "stub": false
+        },
+        "module-view": {
+            "screen": "module-view",
+            "url": "/p/{project}/modules/{module}",
+            "section": "Applications and Agents",
+            "when": "one module: its people, agent, backlog and guide",
+            "params": [],
+            "built": false,
+            "stub": false
+        },
+        "catalog-list": {
+            "screen": "catalog-list",
+            "url": "/catalog",
+            "section": "Applications and Agents",
+            "when": "the library of applications, each entry labelled with where it came from",
+            "params": [],
+            "built": false,
+            "stub": true
+        },
+        "catalog-add": {
+            "screen": "catalog-add",
+            "url": "/catalog/new",
+            "section": "Applications and Agents",
+            "when": "to add an application to the library",
+            "params": [],
+            "built": false,
+            "stub": false
+        },
+        "catalog-edit": {
+            "screen": "catalog-edit",
+            "url": "/catalog/{entry}/edit",
+            "section": "Applications and Agents",
+            "when": "to change a library entry",
+            "params": [],
+            "built": false,
+            "stub": false
+        },
+        "plan-view": {
+            "screen": "plan-view",
+            "url": "/p/{project}/installation",
+            "section": "Applications and Agents",
+            "when": "the installation plan, its blockers, and the checks recorded against it",
+            "params": [],
+            "built": false,
+            "stub": false
+        },
+        "check-add": {
+            "screen": "check-add",
+            "url": "/p/{project}/installation/checks/new",
+            "section": "Applications and Agents",
+            "when": "to record an installation check",
+            "params": [],
+            "built": false,
+            "stub": false
+        },
+        "agent-list": {
+            "screen": "agent-list",
+            "url": "/p/{project}/agents",
+            "section": "Applications and Agents",
+            "when": "the coordinator and module agents: tools, escalation human, recent runs and cost",
+            "params": [],
+            "built": false,
+            "stub": false
+        },
+        "agent-edit": {
+            "screen": "agent-edit",
+            "url": "/p/{project}/agents/{assignment}/edit",
+            "section": "Applications and Agents",
+            "when": "to change an agent's tools or escalation human",
+            "params": [],
+            "built": false,
+            "stub": false
+        },
+        "inference-view": {
+            "screen": "inference-view",
+            "url": "/p/{project}/inference",
+            "section": "Applications and Agents",
+            "when": "the inference policy: permitted data, providers, spend, outages",
+            "params": [],
+            "built": false,
+            "stub": false
+        },
+        "inference-edit": {
+            "screen": "inference-edit",
+            "url": "/p/{project}/inference/edit",
+            "section": "Applications and Agents",
+            "when": "to revise the inference policy",
+            "params": [],
+            "built": false,
+            "stub": false
+        },
+        "run-view": {
+            "screen": "run-view",
+            "url": "/p/{project}/runs/{run}",
+            "section": "Applications and Agents",
+            "when": "one agent run: what it read, under which policy, what it called, what it proposed",
+            "params": [],
+            "built": false,
+            "stub": false
+        },
+        "proposal-list": {
+            "screen": "proposal-list",
+            "url": "/p/{project}/proposals",
+            "section": "Applications and Agents",
+            "when": "what agents have proposed and nobody has yet decided",
+            "params": [],
+            "built": false,
+            "stub": false
+        },
+        "item-list": {
+            "screen": "item-list",
+            "url": "/p/{project}/backlog",
+            "section": "Backlog",
+            "when": "the backlog in order, filtered by module, assignee, priority, status, blocker, iteration",
+            "params": [],
+            "built": false,
+            "stub": false
+        },
+        "item-board": {
+            "screen": "item-board",
+            "url": "/p/{project}/backlog/board",
+            "section": "Backlog",
+            "when": "the same items as a board by status",
+            "params": [],
+            "built": false,
+            "stub": false
+        },
+        "item-add": {
+            "screen": "item-add",
+            "url": "/p/{project}/backlog/new",
+            "section": "Backlog",
+            "when": "to report a need: a description is enough",
+            "params": [],
+            "built": false,
+            "stub": false
+        },
+        "item-view": {
+            "screen": "item-view",
+            "url": "/p/{project}/backlog/{item}",
+            "section": "Backlog",
+            "when": "one item with its context panel: origin discussion, links, agent suggestions, approvals, evidence",
+            "params": [],
+            "built": false,
+            "stub": false
+        },
+        "item-edit": {
+            "screen": "item-edit",
+            "url": "/p/{project}/backlog/{item}/edit",
+            "section": "Backlog",
+            "when": "to refine an item",
+            "params": [],
+            "built": false,
+            "stub": false
+        },
+        "iteration-list": {
+            "screen": "iteration-list",
+            "url": "/p/{project}/iterations",
+            "section": "Iterations",
+            "when": "past, active and planned iterations",
+            "params": [],
+            "built": false,
+            "stub": false
+        },
+        "iteration-add": {
+            "screen": "iteration-add",
+            "url": "/p/{project}/iterations/new",
+            "section": "Iterations",
+            "when": "to plan an iteration: goal, dates, lead, capacity",
+            "params": [],
+            "built": false,
+            "stub": false
+        },
+        "iteration-edit": {
+            "screen": "iteration-edit",
+            "url": "/p/{project}/iterations/{iteration}/edit",
+            "section": "Iterations",
+            "when": "to change an iteration's plan",
+            "params": [],
+            "built": false,
+            "stub": false
+        },
+        "iteration-view": {
+            "screen": "iteration-view",
+            "url": "/p/{project}/iterations/{iteration}",
+            "section": "Iterations",
+            "when": "one iteration: goal, the original selection, scope changes, progress by business outcome, the acceptance queue, aging blockers",
+            "params": [],
+            "built": false,
+            "stub": false
+        },
+        "iteration-review": {
+            "screen": "iteration-review",
+            "url": "/p/{project}/iterations/{iteration}/review",
+            "section": "Iterations",
+            "when": "to record the review and the retrospective, and close",
+            "params": [],
+            "built": false,
+            "stub": false
+        },
+        "validation": {
+            "screen": "validation",
+            "url": "/p/{project}/validation",
+            "section": "Validation and Releases",
+            "when": "what awaits testing, technical readiness, business acceptance and production verification",
+            "params": [],
+            "built": false,
+            "stub": false
+        },
+        "candidate-add": {
+            "screen": "candidate-add",
+            "url": "/p/{project}/backlog/{item}/candidates/new",
+            "section": "Validation and Releases",
+            "when": "to register the version to be tested",
+            "params": [],
+            "built": false,
+            "stub": false
+        },
+        "test-add": {
+            "screen": "test-add",
+            "url": "/p/{project}/backlog/{item}/tests/new",
+            "section": "Validation and Releases",
+            "when": "to record a test result against a criterion",
+            "params": [],
+            "built": false,
+            "stub": false
+        },
+        "done-check": {
+            "screen": "done-check",
+            "url": "/p/{project}/backlog/{item}/done",
+            "section": "Validation and Releases",
+            "when": "to go through the Definition of Done for an item",
+            "params": [],
+            "built": false,
+            "stub": false
+        },
+        "dod-view": {
+            "screen": "dod-view",
+            "url": "/p/{project}/definition-of-done",
+            "section": "Validation and Releases",
+            "when": "the project's Definition of Done and its approved version",
+            "params": [],
+            "built": false,
+            "stub": false
+        },
+        "dod-edit": {
+            "screen": "dod-edit",
+            "url": "/p/{project}/definition-of-done/edit",
+            "section": "Validation and Releases",
+            "when": "to revise the Definition of Done",
+            "params": [],
+            "built": false,
+            "stub": false
+        },
+        "release-list": {
+            "screen": "release-list",
+            "url": "/p/{project}/releases",
+            "section": "Validation and Releases",
+            "when": "releases by state",
+            "params": [],
+            "built": false,
+            "stub": false
+        },
+        "release-add": {
+            "screen": "release-add",
+            "url": "/p/{project}/releases/new",
+            "section": "Validation and Releases",
+            "when": "to prepare a release: contents, environment, window, steps, communication, recovery",
+            "params": [],
+            "built": false,
+            "stub": false
+        },
+        "release-edit": {
+            "screen": "release-edit",
+            "url": "/p/{project}/releases/{release}/edit",
+            "section": "Validation and Releases",
+            "when": "to change a release's preparation",
+            "params": [],
+            "built": false,
+            "stub": false
+        },
+        "release-view": {
+            "screen": "release-view",
+            "url": "/p/{project}/releases/{release}",
+            "section": "Validation and Releases",
+            "when": "one release: the manifest, its authorization, each attempt, verification, follow-up",
+            "params": [],
+            "built": false,
+            "stub": false
+        },
+        "release-verify": {
+            "screen": "release-verify",
+            "url": "/p/{project}/releases/{release}/verify",
+            "section": "Validation and Releases",
+            "when": "to record production verification",
+            "params": [],
+            "built": false,
+            "stub": false
+        },
+        "guide-view": {
+            "screen": "guide-view",
+            "url": "/p/{project}/knowledge/{module}",
+            "section": "Knowledge and documents",
+            "when": "a module's guide: approved text, sections with a pending draft, stale sections",
+            "params": [],
+            "built": false,
+            "stub": false
+        },
+        "entry-add": {
+            "screen": "entry-add",
+            "url": "/p/{project}/knowledge/{module}/new",
+            "section": "Knowledge and documents",
+            "when": "to draft a guide section",
+            "params": [],
+            "built": false,
+            "stub": false
+        },
+        "entry-edit": {
+            "screen": "entry-edit",
+            "url": "/p/{project}/knowledge/{module}/{entry}/edit",
+            "section": "Knowledge and documents",
+            "when": "to revise a guide section",
+            "params": [],
+            "built": false,
+            "stub": false
+        },
+        "entry-view": {
+            "screen": "entry-view",
+            "url": "/p/{project}/knowledge/{module}/{entry}",
+            "section": "Knowledge and documents",
+            "when": "one section: approved beside draft, its approvals, the items that changed it",
+            "params": [],
+            "built": false,
+            "stub": false
+        },
+        "conversation-view": {
+            "screen": "conversation-view",
+            "url": "/p/{project}/conversations/{conversation}",
+            "section": "Knowledge and documents",
+            "when": "the discussion a record came from",
+            "params": [],
+            "built": false,
+            "stub": false
+        },
+        "export-list": {
+            "screen": "export-list",
+            "url": "/p/{project}/documents",
+            "section": "Knowledge and documents",
+            "when": "to export one of the six records as a document, and past exports",
+            "params": [],
+            "built": false,
+            "stub": false
+        },
+        "peer-list": {
+            "screen": "peer-list",
+            "url": "/settings/peers",
+            "section": "Handoff",
+            "when": "the installations this one is paired with",
+            "params": [],
+            "built": false,
+            "stub": false
+        },
+        "peer-add": {
+            "screen": "peer-add",
+            "url": "/settings/peers/new",
+            "section": "Handoff",
+            "when": "to pair another installation",
+            "params": [],
+            "built": false,
+            "stub": false
+        },
+        "transfer-view": {
+            "screen": "transfer-view",
+            "url": "/p/{project}/handoff",
+            "section": "Handoff",
+            "when": "the handoff: the step it is at, unresolved errors, the last good step, what is safe to retry",
+            "params": [],
+            "built": false,
+            "stub": false
+        },
+        "transfer-mapping": {
+            "screen": "transfer-mapping",
+            "url": "/p/{project}/handoff/people",
+            "section": "Handoff",
+            "when": "(target) to match the source's people to accounts here",
+            "params": [],
+            "built": false,
+            "stub": false
+        }
+    },
+    "actions": {
+        "organization_enrol": {
+            "action": "organization_enrol",
+            "section": "My Work and the installation",
+            "endpoint": "/organizations/save.php",
+            "params": [
+                {
+                    "name": "name",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "legal_name",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "slug",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "first_consultant",
+                    "required": true,
+                    "repeated": false,
+                    "hint": "member"
+                }
+            ],
+            "undo": null,
+            "confirm": false,
+            "approval": null,
+            "log_event": "organization.enrol",
+            "who": "*organization.enrol*, human",
+            "built": false
+        },
+        "organization_update": {
+            "action": "organization_update",
+            "section": "My Work and the installation",
+            "endpoint": "/organizations/save.php",
+            "params": [
+                {
+                    "name": "organization",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "name",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "legal_name",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "status",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "retention_note",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                }
+            ],
+            "undo": "restore prior",
+            "confirm": false,
+            "approval": "other",
+            "log_event": "organization.update",
+            "who": "organization manager",
+            "built": false
+        },
+        "organization_member_add": {
+            "action": "organization_member_add",
+            "section": "My Work and the installation",
+            "endpoint": "/organizations/members/save.php",
+            "params": [
+                {
+                    "name": "organization",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "member",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "kind",
+                    "required": true,
+                    "repeated": false,
+                    "hint": "customer or consultant"
+                },
+                {
+                    "name": "can_manage",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                }
+            ],
+            "undo": "remove",
+            "confirm": false,
+            "approval": null,
+            "log_event": "organization_member.add",
+            "who": "organization manager, human",
+            "built": false
+        },
+        "organization_member_remove": {
+            "action": "organization_member_remove",
+            "section": "My Work and the installation",
+            "endpoint": "/organizations/members/remove.php",
+            "params": [
+                {
+                    "name": "organization",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "member",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                }
+            ],
+            "undo": null,
+            "confirm": true,
+            "approval": null,
+            "log_event": "organization_member.remove",
+            "who": "organization manager, human",
+            "built": false
+        },
+        "notification_read": {
+            "action": "notification_read",
+            "section": "My Work and the installation",
+            "endpoint": "/notifications/read.php",
+            "params": [
+                {
+                    "name": "notification",
+                    "required": false,
+                    "repeated": false,
+                    "hint": "one of these is required"
+                },
+                {
+                    "name": "all",
+                    "required": false,
+                    "repeated": false,
+                    "hint": "one of these is required"
+                }
+            ],
+            "undo": "mark unread",
+            "confirm": false,
+            "approval": null,
+            "log_event": "notification.read",
+            "who": "own",
+            "built": false
+        },
+        "settings_save": {
+            "action": "settings_save",
+            "section": "My Work and the installation",
+            "endpoint": "/settings/save.php",
+            "params": [
+                {
+                    "name": "mode",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "display_name",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "timezone",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "iteration_length_days",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "attachment_max_bytes",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                }
+            ],
+            "undo": "restore prior",
+            "confirm": false,
+            "approval": null,
+            "log_event": "settings.save",
+            "who": "*installation.admin*, human",
+            "built": true
+        },
+        "token_mint": {
+            "action": "token_mint",
+            "section": "My Work and the installation",
+            "endpoint": "/settings/tokens/mint.php",
+            "params": [
+                {
+                    "name": "label",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                }
+            ],
+            "undo": "revoke it",
+            "confirm": false,
+            "approval": null,
+            "log_event": "mcp_token.mint",
+            "who": "own",
+            "built": true
+        },
+        "token_revoke": {
+            "action": "token_revoke",
+            "section": "My Work and the installation",
+            "endpoint": "/settings/tokens/revoke.php",
+            "params": [
+                {
+                    "name": "token",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                }
+            ],
+            "undo": null,
+            "confirm": true,
+            "approval": null,
+            "log_event": "mcp_token.revoke",
+            "who": "own",
+            "built": true
+        },
+        "project_create": {
+            "action": "project_create",
+            "section": "Project, people and authority",
+            "endpoint": "/projects/save.php",
+            "params": [
+                {
+                    "name": "organization",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "project_key",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "name",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "summary",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "iteration_length_days",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "timezone",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                }
+            ],
+            "undo": null,
+            "confirm": false,
+            "approval": null,
+            "log_event": "project.create",
+            "who": "*project.create*, human",
+            "built": false
+        },
+        "project_update": {
+            "action": "project_update",
+            "section": "Project, people and authority",
+            "endpoint": "/projects/save.php",
+            "params": [
+                {
+                    "name": "project",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "name",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "summary",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "iteration_length_days",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "timezone",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                }
+            ],
+            "undo": "restore prior",
+            "confirm": false,
+            "approval": "other",
+            "log_event": "project.update",
+            "who": "project.manage",
+            "built": false
+        },
+        "project_phase_change": {
+            "action": "project_phase_change",
+            "section": "Project, people and authority",
+            "endpoint": "/projects/phase.php",
+            "params": [
+                {
+                    "name": "project",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "to_phase",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "reason",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                }
+            ],
+            "undo": null,
+            "confirm": true,
+            "approval": null,
+            "log_event": "project.phase_change",
+            "who": "project.manage, human",
+            "built": false
+        },
+        "membership_add": {
+            "action": "membership_add",
+            "section": "Project, people and authority",
+            "endpoint": "/people/save.php",
+            "params": [
+                {
+                    "name": "project",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "member",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "project_role",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "module",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                }
+            ],
+            "undo": "revoke",
+            "confirm": false,
+            "approval": null,
+            "log_event": "membership.add",
+            "who": "membership.manage, human",
+            "built": false
+        },
+        "membership_revoke": {
+            "action": "membership_revoke",
+            "section": "Project, people and authority",
+            "endpoint": "/people/revoke.php",
+            "params": [
+                {
+                    "name": "project",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "membership",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                }
+            ],
+            "undo": null,
+            "confirm": true,
+            "approval": null,
+            "log_event": "membership.revoke",
+            "who": "membership.manage, human",
+            "built": false
+        },
+        "ownership_transfer": {
+            "action": "ownership_transfer",
+            "section": "Project, people and authority",
+            "endpoint": "/people/transfer.php",
+            "params": [
+                {
+                    "name": "project",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "to_member",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                }
+            ],
+            "undo": null,
+            "confirm": true,
+            "approval": null,
+            "log_event": "ownership.transfer",
+            "who": "system owner, human",
+            "built": false
+        },
+        "delegation_grant": {
+            "action": "delegation_grant",
+            "section": "Project, people and authority",
+            "endpoint": "/delegations/save.php",
+            "params": [
+                {
+                    "name": "project",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "recipient",
+                    "required": true,
+                    "repeated": false,
+                    "hint": "member"
+                },
+                {
+                    "name": "capability",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "module",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "limits",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "starts_at",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "expires_at",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                }
+            ],
+            "undo": "revoke",
+            "confirm": false,
+            "approval": null,
+            "log_event": "delegation.grant",
+            "who": "delegation.grant, human",
+            "built": false
+        },
+        "delegation_revoke": {
+            "action": "delegation_revoke",
+            "section": "Project, people and authority",
+            "endpoint": "/delegations/revoke.php",
+            "params": [
+                {
+                    "name": "delegation",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                }
+            ],
+            "undo": null,
+            "confirm": false,
+            "approval": null,
+            "log_event": "delegation.revoke",
+            "who": "the grantor or system owner, human",
+            "built": false
+        },
+        "person_save": {
+            "action": "person_save",
+            "section": "Project, people and authority",
+            "endpoint": "/people/person.php",
+            "params": [
+                {
+                    "name": "project",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "person",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "name",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "job_title",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "email",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "side",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "stake",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "concern",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                }
+            ],
+            "undo": "restore prior",
+            "confirm": false,
+            "approval": null,
+            "log_event": "person.save",
+            "who": "discovery.answer",
+            "built": false
+        },
+        "person_invite": {
+            "action": "person_invite",
+            "section": "Project, people and authority",
+            "endpoint": "/people/invite.php",
+            "params": [
+                {
+                    "name": "person",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "project_role",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "module",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                }
+            ],
+            "undo": null,
+            "confirm": true,
+            "approval": null,
+            "log_event": "person.invite",
+            "who": "membership.manage, human",
+            "built": false
+        },
+        "review_request": {
+            "action": "review_request",
+            "section": "Reviews and approvals (shared by every approvable record)",
+            "endpoint": "/reviews/request.php",
+            "params": [
+                {
+                    "name": "subject_type",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "subject",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "approval_type",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "requested_of",
+                    "required": false,
+                    "repeated": false,
+                    "hint": "one of these is required"
+                },
+                {
+                    "name": "requested_role",
+                    "required": false,
+                    "repeated": false,
+                    "hint": "one of these is required"
+                },
+                {
+                    "name": "module",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "why",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "due_on",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                }
+            ],
+            "undo": "withdraw",
+            "confirm": false,
+            "approval": null,
+            "log_event": "review.request",
+            "who": "project.comment",
+            "built": false
+        },
+        "review_withdraw": {
+            "action": "review_withdraw",
+            "section": "Reviews and approvals (shared by every approvable record)",
+            "endpoint": "/reviews/withdraw.php",
+            "params": [
+                {
+                    "name": "review",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                }
+            ],
+            "undo": null,
+            "confirm": false,
+            "approval": null,
+            "log_event": "review.withdraw",
+            "who": "the requester",
+            "built": false
+        },
+        "approval_record": {
+            "action": "approval_record",
+            "section": "Reviews and approvals (shared by every approvable record)",
+            "endpoint": "/approvals/save.php",
+            "params": [
+                {
+                    "name": "subject_type",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "subject",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "approval_type",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "revision",
+                    "required": true,
+                    "repeated": false,
+                    "hint": "the one shown"
+                },
+                {
+                    "name": "outcome",
+                    "required": true,
+                    "repeated": false,
+                    "hint": "approved or rejected or changes_requested"
+                },
+                {
+                    "name": "comment",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "conditions",
+                    "required": false,
+                    "repeated": true,
+                    "hint": ""
+                }
+            ],
+            "undo": null,
+            "confirm": true,
+            "approval": null,
+            "log_event": "approval.record",
+            "who": "the capability of the approval type, human",
+            "built": false
+        },
+        "condition_complete": {
+            "action": "condition_complete",
+            "section": "Reviews and approvals (shared by every approvable record)",
+            "endpoint": "/approvals/condition.php",
+            "params": [
+                {
+                    "name": "condition",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "evidence",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                }
+            ],
+            "undo": null,
+            "confirm": false,
+            "approval": null,
+            "log_event": "approval_condition.complete",
+            "who": "the approver or the implementation lead, human; recorded as the verifier",
+            "built": false
+        },
+        "answer_save": {
+            "action": "answer_save",
+            "section": "Discovery and Blueprint",
+            "endpoint": "/discovery/answer.php",
+            "params": [
+                {
+                    "name": "question",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "value",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "responder",
+                    "required": false,
+                    "repeated": false,
+                    "hint": "person"
+                },
+                {
+                    "name": "source",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "source_note",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "confidence",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "assumptions",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                }
+            ],
+            "undo": "prior answer becomes current",
+            "confirm": false,
+            "approval": "other",
+            "log_event": "answer.save",
+            "who": "discovery.answer",
+            "built": false
+        },
+        "answer_not_applicable": {
+            "action": "answer_not_applicable",
+            "section": "Discovery and Blueprint",
+            "endpoint": "/discovery/na.php",
+            "params": [
+                {
+                    "name": "question",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "reason",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                }
+            ],
+            "undo": "prior answer becomes current",
+            "confirm": false,
+            "approval": null,
+            "log_event": "answer.not_applicable",
+            "who": "discovery.review, human",
+            "built": false
+        },
+        "answer_review": {
+            "action": "answer_review",
+            "section": "Discovery and Blueprint",
+            "endpoint": "/discovery/review.php",
+            "params": [
+                {
+                    "name": "question",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "note",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "conflicts_with",
+                    "required": false,
+                    "repeated": true,
+                    "hint": ""
+                }
+            ],
+            "undo": null,
+            "confirm": false,
+            "approval": null,
+            "log_event": "answer.review",
+            "who": "discovery.review, human",
+            "built": false
+        },
+        "question_assign": {
+            "action": "question_assign",
+            "section": "Discovery and Blueprint",
+            "endpoint": "/discovery/assign.php",
+            "params": [
+                {
+                    "name": "question",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "member",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                }
+            ],
+            "undo": "restore prior",
+            "confirm": false,
+            "approval": null,
+            "log_event": "question.assign",
+            "who": "discovery.review",
+            "built": false
+        },
+        "question_add": {
+            "action": "question_add",
+            "section": "Discovery and Blueprint",
+            "endpoint": "/discovery/question.php",
+            "params": [
+                {
+                    "name": "project",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "area",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "prompt",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "type",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "required",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "options",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                }
+            ],
+            "undo": "retire it",
+            "confirm": false,
+            "approval": null,
+            "log_event": "question.add",
+            "who": "discovery.review, human",
+            "built": false
+        },
+        "propose_question": {
+            "action": "propose_question",
+            "section": "Discovery and Blueprint",
+            "endpoint": "/proposals/question.php",
+            "params": [
+                {
+                    "name": "project",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "area",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "prompt",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "type",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "why",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                }
+            ],
+            "undo": "withdraw",
+            "confirm": false,
+            "approval": null,
+            "log_event": "proposal.create",
+            "who": "agent",
+            "built": false
+        },
+        "decision_save": {
+            "action": "decision_save",
+            "section": "Discovery and Blueprint",
+            "endpoint": "/decisions/save.php",
+            "params": [
+                {
+                    "name": "project",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "decision",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "question",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "context",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "options",
+                    "required": false,
+                    "repeated": true,
+                    "hint": ""
+                },
+                {
+                    "name": "recommendation",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "rationale",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "owner_role",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "depends_on",
+                    "required": false,
+                    "repeated": true,
+                    "hint": ""
+                }
+            ],
+            "undo": "— (a new revision)",
+            "confirm": false,
+            "approval": null,
+            "log_event": "decision.revise",
+            "who": "discovery.review or architecture.draft",
+            "built": false
+        },
+        "decision_submit": {
+            "action": "decision_submit",
+            "section": "Discovery and Blueprint",
+            "endpoint": "/decisions/submit.php",
+            "params": [
+                {
+                    "name": "decision",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                }
+            ],
+            "undo": null,
+            "confirm": false,
+            "approval": null,
+            "log_event": "decision.submit",
+            "who": "discovery.review",
+            "built": false
+        },
+        "propose_decision": {
+            "action": "propose_decision",
+            "section": "Discovery and Blueprint",
+            "endpoint": "/proposals/decision.php",
+            "params": [
+                {
+                    "name": "project",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "decision",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "options",
+                    "required": true,
+                    "repeated": true,
+                    "hint": ""
+                },
+                {
+                    "name": "recommendation",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "sources",
+                    "required": false,
+                    "repeated": true,
+                    "hint": ""
+                }
+            ],
+            "undo": "withdraw",
+            "confirm": false,
+            "approval": null,
+            "log_event": "proposal.create",
+            "who": "agent",
+            "built": false
+        },
+        "charter_save": {
+            "action": "charter_save",
+            "section": "Discovery and Blueprint",
+            "endpoint": "/charter/save.php",
+            "params": [
+                {
+                    "name": "project",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "expected_revision",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "business_goal",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "success_measures",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "initial_scope",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "deferred_scope",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "roles",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "decision_authority",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "constraints",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "working_agreement",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "quality_agreement",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "hosting_and_operations",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "change_note",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                }
+            ],
+            "undo": "— (a new revision)",
+            "confirm": false,
+            "approval": null,
+            "log_event": "charter.revise",
+            "who": "discovery.review",
+            "built": false
+        },
+        "charter_generate": {
+            "action": "charter_generate",
+            "section": "Discovery and Blueprint",
+            "endpoint": "/charter/generate.php",
+            "params": [
+                {
+                    "name": "project",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                }
+            ],
+            "undo": null,
+            "confirm": false,
+            "approval": null,
+            "log_event": "charter.generate",
+            "who": "discovery.review",
+            "built": false
+        },
+        "blueprint_propose": {
+            "action": "blueprint_propose",
+            "section": "Discovery and Blueprint",
+            "endpoint": "/blueprint/propose.php",
+            "params": [
+                {
+                    "name": "project",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "change_note",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                }
+            ],
+            "undo": "— (a new revision)",
+            "confirm": false,
+            "approval": null,
+            "log_event": "blueprint.propose",
+            "who": "architecture.draft",
+            "built": false
+        },
+        "component_save": {
+            "action": "component_save",
+            "section": "Discovery and Blueprint",
+            "endpoint": "/blueprint/components/save.php",
+            "params": [
+                {
+                    "name": "project",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "component",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "name",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "role",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "placement",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "environment",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "site",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "provider",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "ready_by",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "expected",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "notes",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                }
+            ],
+            "undo": "restore prior",
+            "confirm": false,
+            "approval": "other",
+            "log_event": "component.save",
+            "who": "architecture.draft",
+            "built": false
+        },
+        "environment_save": {
+            "action": "environment_save",
+            "section": "Discovery and Blueprint",
+            "endpoint": "/blueprint/environments/save.php",
+            "params": [
+                {
+                    "name": "project",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "environment",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "name",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "kind",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "address",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "deployment_method",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "is_management_workspace",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                }
+            ],
+            "undo": "restore prior",
+            "confirm": false,
+            "approval": "other",
+            "log_event": "environment.save",
+            "who": "architecture.draft",
+            "built": false
+        },
+        "system_save": {
+            "action": "system_save",
+            "section": "Discovery and Blueprint",
+            "endpoint": "/blueprint/systems/save.php",
+            "params": [
+                {
+                    "name": "project",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "system",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "name",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "fate",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "vendor",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "owner",
+                    "required": false,
+                    "repeated": false,
+                    "hint": "person"
+                },
+                {
+                    "name": "notes",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                }
+            ],
+            "undo": "restore prior",
+            "confirm": false,
+            "approval": "other",
+            "log_event": "system.save",
+            "who": "architecture.draft",
+            "built": false
+        },
+        "integration_save": {
+            "action": "integration_save",
+            "section": "Discovery and Blueprint",
+            "endpoint": "/blueprint/integrations/save.php",
+            "params": [
+                {
+                    "name": "project",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "integration",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "system",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "data_category",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "authority",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "direction",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "module",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "method",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "timing",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "reconciliation",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "failure_policy",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "monitoring",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                }
+            ],
+            "undo": "restore prior",
+            "confirm": false,
+            "approval": "other",
+            "log_event": "integration.save",
+            "who": "architecture.draft",
+            "built": false
+        },
+        "component_delete": {
+            "action": "component_delete",
+            "section": "Discovery and Blueprint",
+            "endpoint": "/blueprint/components/delete.php",
+            "params": [
+                {
+                    "name": "component",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                }
+            ],
+            "undo": null,
+            "confirm": true,
+            "approval": "deletion",
+            "log_event": "component.delete",
+            "who": "architecture.draft",
+            "built": false
+        },
+        "environment_delete": {
+            "action": "environment_delete",
+            "section": "Discovery and Blueprint",
+            "endpoint": "/blueprint/environments/delete.php",
+            "params": [
+                {
+                    "name": "environment",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                }
+            ],
+            "undo": null,
+            "confirm": true,
+            "approval": "deletion",
+            "log_event": "environment.delete",
+            "who": "architecture.draft",
+            "built": false
+        },
+        "system_delete": {
+            "action": "system_delete",
+            "section": "Discovery and Blueprint",
+            "endpoint": "/blueprint/systems/delete.php",
+            "params": [
+                {
+                    "name": "system",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                }
+            ],
+            "undo": null,
+            "confirm": true,
+            "approval": "deletion",
+            "log_event": "system.delete",
+            "who": "architecture.draft",
+            "built": false
+        },
+        "integration_delete": {
+            "action": "integration_delete",
+            "section": "Discovery and Blueprint",
+            "endpoint": "/blueprint/integrations/delete.php",
+            "params": [
+                {
+                    "name": "integration",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                }
+            ],
+            "undo": null,
+            "confirm": true,
+            "approval": "deletion",
+            "log_event": "integration.delete",
+            "who": "architecture.draft",
+            "built": false
+        },
+        "observation_record": {
+            "action": "observation_record",
+            "section": "Discovery and Blueprint",
+            "endpoint": "/blueprint/observations/save.php",
+            "params": [
+                {
+                    "name": "project",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "subject",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "observed",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "environment",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "component",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "method",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "source",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                }
+            ],
+            "undo": null,
+            "confirm": false,
+            "approval": null,
+            "log_event": "observation.record",
+            "who": "observation.record",
+            "built": false
+        },
+        "catalog_save": {
+            "action": "catalog_save",
+            "section": "Applications and Agents",
+            "endpoint": "/catalog/save.php",
+            "params": [
+                {
+                    "name": "entry",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "catalog_key",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "name",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "version",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "depends_on",
+                    "required": false,
+                    "repeated": true,
+                    "hint": ""
+                },
+                {
+                    "name": "provenance",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                }
+            ],
+            "undo": "restore prior",
+            "confirm": false,
+            "approval": null,
+            "log_event": "catalog.save",
+            "who": "*catalog.write*, human",
+            "built": false
+        },
+        "module_save": {
+            "action": "module_save",
+            "section": "Applications and Agents",
+            "endpoint": "/modules/save.php",
+            "params": [
+                {
+                    "name": "project",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "module",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "name",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "catalog_entry",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "selected_version",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "process_owner",
+                    "required": false,
+                    "repeated": false,
+                    "hint": "person"
+                },
+                {
+                    "name": "sme",
+                    "required": false,
+                    "repeated": false,
+                    "hint": "person"
+                },
+                {
+                    "name": "scope",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "out_of_scope",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                }
+            ],
+            "undo": "restore prior",
+            "confirm": false,
+            "approval": "other",
+            "log_event": "module.save",
+            "who": "architecture.draft",
+            "built": false
+        },
+        "module_drop": {
+            "action": "module_drop",
+            "section": "Applications and Agents",
+            "endpoint": "/modules/drop.php",
+            "params": [
+                {
+                    "name": "module",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "reason",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                }
+            ],
+            "undo": "reselect",
+            "confirm": true,
+            "approval": "other",
+            "log_event": "module.drop",
+            "who": "architecture.draft",
+            "built": false
+        },
+        "plan_generate": {
+            "action": "plan_generate",
+            "section": "Applications and Agents",
+            "endpoint": "/installation/generate.php",
+            "params": [
+                {
+                    "name": "project",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "environment",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                }
+            ],
+            "undo": "— (a new revision)",
+            "confirm": false,
+            "approval": null,
+            "log_event": "installation_plan.generate",
+            "who": "architecture.draft",
+            "built": false
+        },
+        "check_record": {
+            "action": "check_record",
+            "section": "Applications and Agents",
+            "endpoint": "/installation/check.php",
+            "params": [
+                {
+                    "name": "plan",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "check_key",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "outcome",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "versions",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "detail",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "module",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                }
+            ],
+            "undo": null,
+            "confirm": false,
+            "approval": null,
+            "log_event": "installation_check.record",
+            "who": "observation.record",
+            "built": false
+        },
+        "agent_assign": {
+            "action": "agent_assign",
+            "section": "Applications and Agents",
+            "endpoint": "/agents/save.php",
+            "params": [
+                {
+                    "name": "project",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "assignment",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "module",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "agent_name",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "tool_scopes",
+                    "required": false,
+                    "repeated": true,
+                    "hint": ""
+                },
+                {
+                    "name": "escalation",
+                    "required": true,
+                    "repeated": false,
+                    "hint": "member"
+                }
+            ],
+            "undo": "restore prior",
+            "confirm": false,
+            "approval": null,
+            "log_event": "agent.assign",
+            "who": "agent.assign, human",
+            "built": false
+        },
+        "inference_policy_save": {
+            "action": "inference_policy_save",
+            "section": "Applications and Agents",
+            "endpoint": "/inference/save.php",
+            "params": [
+                {
+                    "name": "project",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "expected_revision",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "mode",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "permitted_categories",
+                    "required": false,
+                    "repeated": true,
+                    "hint": ""
+                },
+                {
+                    "name": "providers",
+                    "required": false,
+                    "repeated": true,
+                    "hint": ""
+                },
+                {
+                    "name": "monthly_limit",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "escalation_conditions",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "outage_behaviour",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "change_note",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                }
+            ],
+            "undo": "— (a new revision)",
+            "confirm": false,
+            "approval": null,
+            "log_event": "inference_policy.revise",
+            "who": "inference.policy, human",
+            "built": false
+        },
+        "agent_run_submit": {
+            "action": "agent_run_submit",
+            "section": "Applications and Agents",
+            "endpoint": "/runs/submit.php",
+            "params": [
+                {
+                    "name": "assignment",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "task",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "subject",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                }
+            ],
+            "undo": "cancel",
+            "confirm": false,
+            "approval": null,
+            "log_event": "agent_run.submit",
+            "who": "project.comment",
+            "built": false
+        },
+        "agent_run_cancel": {
+            "action": "agent_run_cancel",
+            "section": "Applications and Agents",
+            "endpoint": "/runs/cancel.php",
+            "params": [
+                {
+                    "name": "run",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                }
+            ],
+            "undo": null,
+            "confirm": false,
+            "approval": null,
+            "log_event": "agent_run.cancel",
+            "who": "the requester or implementation lead",
+            "built": false
+        },
+        "agent_run_report": {
+            "action": "agent_run_report",
+            "section": "Applications and Agents",
+            "endpoint": "/runs/report.php",
+            "params": [
+                {
+                    "name": "run",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "state",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "usage",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "error",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                }
+            ],
+            "undo": null,
+            "confirm": false,
+            "approval": null,
+            "log_event": "agent_run.report",
+            "who": "agent (its own run)",
+            "built": false
+        },
+        "proposal_accept": {
+            "action": "proposal_accept",
+            "section": "Applications and Agents",
+            "endpoint": "/proposals/accept.php",
+            "params": [
+                {
+                    "name": "proposal",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "edits",
+                    "required": false,
+                    "repeated": false,
+                    "hint": "the proposal's fields as the person changed them"
+                }
+            ],
+            "undo": null,
+            "confirm": false,
+            "approval": null,
+            "log_event": "proposal.accept",
+            "who": "the capability the proposed change needs, human",
+            "built": false
+        },
+        "proposal_discard": {
+            "action": "proposal_discard",
+            "section": "Applications and Agents",
+            "endpoint": "/proposals/discard.php",
+            "params": [
+                {
+                    "name": "proposal",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "reason",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                }
+            ],
+            "undo": null,
+            "confirm": false,
+            "approval": null,
+            "log_event": "proposal.discard",
+            "who": "the same, human",
+            "built": false
+        },
+        "item_capture": {
+            "action": "item_capture",
+            "section": "Backlog",
+            "endpoint": "/backlog/capture.php",
+            "params": [
+                {
+                    "name": "project",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "description",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "title",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "modules",
+                    "required": false,
+                    "repeated": true,
+                    "hint": ""
+                }
+            ],
+            "undo": "reject it",
+            "confirm": false,
+            "approval": null,
+            "log_event": "item.capture",
+            "who": "project.comment",
+            "built": false
+        },
+        "propose_backlog_item": {
+            "action": "propose_backlog_item",
+            "section": "Backlog",
+            "endpoint": "/proposals/item.php",
+            "params": [
+                {
+                    "name": "project",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "description",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "title",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "type",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "modules",
+                    "required": false,
+                    "repeated": true,
+                    "hint": ""
+                },
+                {
+                    "name": "criteria",
+                    "required": false,
+                    "repeated": true,
+                    "hint": ""
+                },
+                {
+                    "name": "conversation",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                }
+            ],
+            "undo": "withdraw",
+            "confirm": false,
+            "approval": null,
+            "log_event": "proposal.create",
+            "who": "agent",
+            "built": false
+        },
+        "item_refine": {
+            "action": "item_refine",
+            "section": "Backlog",
+            "endpoint": "/backlog/save.php",
+            "params": [
+                {
+                    "name": "item",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "title",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "item_type",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "business_need",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "process_owner",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "sme",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "existing_capability",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "proposed_approach",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "approach_kind",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "impact",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "change_category",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "modules",
+                    "required": false,
+                    "repeated": true,
+                    "hint": ""
+                },
+                {
+                    "name": "criteria",
+                    "required": false,
+                    "repeated": true,
+                    "hint": ""
+                }
+            ],
+            "undo": "— (a new revision when versioned content changes)",
+            "confirm": false,
+            "approval": null,
+            "log_event": "item.refine",
+            "who": "backlog.write",
+            "built": false
+        },
+        "propose_item_revision": {
+            "action": "propose_item_revision",
+            "section": "Backlog",
+            "endpoint": "/proposals/item-revision.php",
+            "params": [
+                {
+                    "name": "item",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "expected_revision",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "title",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "business_need",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "existing_capability",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "proposed_approach",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "impact",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "criteria",
+                    "required": false,
+                    "repeated": true,
+                    "hint": ""
+                }
+            ],
+            "undo": "withdraw",
+            "confirm": false,
+            "approval": null,
+            "log_event": "proposal.create",
+            "who": "agent",
+            "built": false
+        },
+        "item_estimate": {
+            "action": "item_estimate",
+            "section": "Backlog",
+            "endpoint": "/backlog/estimate.php",
+            "params": [
+                {
+                    "name": "item",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "amount",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "unit",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "uncertainty",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                }
+            ],
+            "undo": null,
+            "confirm": false,
+            "approval": null,
+            "log_event": "item.estimate",
+            "who": "backlog.assess",
+            "built": false
+        },
+        "item_prioritize": {
+            "action": "item_prioritize",
+            "section": "Backlog",
+            "endpoint": "/backlog/priority.php",
+            "params": [
+                {
+                    "name": "item",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "priority",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                }
+            ],
+            "undo": "restore prior",
+            "confirm": false,
+            "approval": null,
+            "log_event": "item.prioritize",
+            "who": "backlog.order, human",
+            "built": false
+        },
+        "item_rank": {
+            "action": "item_rank",
+            "section": "Backlog",
+            "endpoint": "/backlog/rank.php",
+            "params": [
+                {
+                    "name": "item",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "before",
+                    "required": false,
+                    "repeated": false,
+                    "hint": "one of these is required"
+                },
+                {
+                    "name": "after",
+                    "required": false,
+                    "repeated": false,
+                    "hint": "one of these is required"
+                }
+            ],
+            "undo": "restore prior",
+            "confirm": false,
+            "approval": null,
+            "log_event": "item.rank",
+            "who": "backlog.order, human",
+            "built": false
+        },
+        "item_link": {
+            "action": "item_link",
+            "section": "Backlog",
+            "endpoint": "/backlog/link.php",
+            "params": [
+                {
+                    "name": "item",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "to",
+                    "required": true,
+                    "repeated": false,
+                    "hint": "item"
+                },
+                {
+                    "name": "kind",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "planned",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                }
+            ],
+            "undo": "remove",
+            "confirm": false,
+            "approval": null,
+            "log_event": "item.link",
+            "who": "backlog.write",
+            "built": false
+        },
+        "item_unlink": {
+            "action": "item_unlink",
+            "section": "Backlog",
+            "endpoint": "/backlog/unlink.php",
+            "params": [
+                {
+                    "name": "link",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                }
+            ],
+            "undo": "relink",
+            "confirm": false,
+            "approval": null,
+            "log_event": "item.unlink",
+            "who": "backlog.write",
+            "built": false
+        },
+        "item_flag": {
+            "action": "item_flag",
+            "section": "Backlog",
+            "endpoint": "/backlog/flag.php",
+            "params": [
+                {
+                    "name": "item",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "flag",
+                    "required": true,
+                    "repeated": false,
+                    "hint": "blocked or deferred"
+                },
+                {
+                    "name": "reason",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "responsible",
+                    "required": true,
+                    "repeated": false,
+                    "hint": "member"
+                },
+                {
+                    "name": "next_action",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                }
+            ],
+            "undo": "clear",
+            "confirm": false,
+            "approval": null,
+            "log_event": "item.flag",
+            "who": "backlog.write",
+            "built": false
+        },
+        "item_unflag": {
+            "action": "item_unflag",
+            "section": "Backlog",
+            "endpoint": "/backlog/unflag.php",
+            "params": [
+                {
+                    "name": "item",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "flag",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "note",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                }
+            ],
+            "undo": null,
+            "confirm": false,
+            "approval": null,
+            "log_event": "item.unflag",
+            "who": "backlog.write",
+            "built": false
+        },
+        "item_split": {
+            "action": "item_split",
+            "section": "Backlog",
+            "endpoint": "/backlog/split.php",
+            "params": [
+                {
+                    "name": "item",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "parts",
+                    "required": true,
+                    "repeated": true,
+                    "hint": "title and description"
+                }
+            ],
+            "undo": null,
+            "confirm": false,
+            "approval": null,
+            "log_event": "item.split",
+            "who": "backlog.write",
+            "built": false
+        },
+        "item_dispose": {
+            "action": "item_dispose",
+            "section": "Backlog",
+            "endpoint": "/backlog/dispose.php",
+            "params": [
+                {
+                    "name": "item",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "disposition",
+                    "required": true,
+                    "repeated": false,
+                    "hint": "rejected or duplicate"
+                },
+                {
+                    "name": "reason",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "canonical",
+                    "required": false,
+                    "repeated": false,
+                    "hint": "item"
+                }
+            ],
+            "undo": "reopen",
+            "confirm": true,
+            "approval": "other",
+            "log_event": "item.dispose",
+            "who": "backlog.order, human",
+            "built": false
+        },
+        "item_assess": {
+            "action": "item_assess",
+            "section": "Backlog",
+            "endpoint": "/backlog/transition/assess.php",
+            "params": [
+                {
+                    "name": "item",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                }
+            ],
+            "undo": null,
+            "confirm": false,
+            "approval": null,
+            "log_event": "item.transition",
+            "who": "backlog.assess, human",
+            "built": false
+        },
+        "item_make_ready": {
+            "action": "item_make_ready",
+            "section": "Backlog",
+            "endpoint": "/backlog/transition/make-ready.php",
+            "params": [
+                {
+                    "name": "item",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                }
+            ],
+            "undo": null,
+            "confirm": false,
+            "approval": null,
+            "log_event": "item.transition",
+            "who": "backlog.assess",
+            "built": false
+        },
+        "item_start": {
+            "action": "item_start",
+            "section": "Backlog",
+            "endpoint": "/backlog/transition/start.php",
+            "params": [
+                {
+                    "name": "item",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "delivery_owner",
+                    "required": true,
+                    "repeated": false,
+                    "hint": "member"
+                },
+                {
+                    "name": "urgent",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "reason",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                }
+            ],
+            "undo": null,
+            "confirm": false,
+            "approval": null,
+            "log_event": "item.transition",
+            "who": "iteration.manage, human",
+            "built": false
+        },
+        "item_to_review": {
+            "action": "item_to_review",
+            "section": "Backlog",
+            "endpoint": "/backlog/transition/to-review.php",
+            "params": [
+                {
+                    "name": "item",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                }
+            ],
+            "undo": null,
+            "confirm": false,
+            "approval": null,
+            "log_event": "item.transition",
+            "who": "readiness.attest, human",
+            "built": false
+        },
+        "item_return": {
+            "action": "item_return",
+            "section": "Backlog",
+            "endpoint": "/backlog/transition/return.php",
+            "params": [
+                {
+                    "name": "item",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "reason",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "to",
+                    "required": false,
+                    "repeated": false,
+                    "hint": "in_progress or ready or assessed"
+                }
+            ],
+            "undo": null,
+            "confirm": false,
+            "approval": null,
+            "log_event": "item.transition",
+            "who": "the reviewer, or backlog.assess",
+            "built": false
+        },
+        "item_ready_for_release": {
+            "action": "item_ready_for_release",
+            "section": "Backlog",
+            "endpoint": "/backlog/transition/ready-for-release.php",
+            "params": [
+                {
+                    "name": "item",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                }
+            ],
+            "undo": null,
+            "confirm": false,
+            "approval": null,
+            "log_event": "item.transition",
+            "who": "backlog.assess",
+            "built": false
+        },
+        "iteration_save": {
+            "action": "iteration_save",
+            "section": "Iterations",
+            "endpoint": "/iterations/save.php",
+            "params": [
+                {
+                    "name": "project",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "iteration",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "name",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "goal",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "start_date",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "end_date",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "lead",
+                    "required": false,
+                    "repeated": false,
+                    "hint": "member"
+                },
+                {
+                    "name": "capacity_notes",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "delivery_plan",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                }
+            ],
+            "undo": "restore prior",
+            "confirm": false,
+            "approval": null,
+            "log_event": "iteration.save",
+            "who": "iteration.manage",
+            "built": false
+        },
+        "propose_iteration_plan": {
+            "action": "propose_iteration_plan",
+            "section": "Iterations",
+            "endpoint": "/proposals/iteration.php",
+            "params": [
+                {
+                    "name": "iteration",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "goal",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "items",
+                    "required": false,
+                    "repeated": true,
+                    "hint": ""
+                }
+            ],
+            "undo": "withdraw",
+            "confirm": false,
+            "approval": null,
+            "log_event": "proposal.create",
+            "who": "agent",
+            "built": false
+        },
+        "iteration_select": {
+            "action": "iteration_select",
+            "section": "Iterations",
+            "endpoint": "/iterations/select.php",
+            "params": [
+                {
+                    "name": "iteration",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "items",
+                    "required": true,
+                    "repeated": true,
+                    "hint": ""
+                }
+            ],
+            "undo": "remove them",
+            "confirm": false,
+            "approval": null,
+            "log_event": "iteration.select",
+            "who": "iteration.manage, human",
+            "built": false
+        },
+        "iteration_start": {
+            "action": "iteration_start",
+            "section": "Iterations",
+            "endpoint": "/iterations/start.php",
+            "params": [
+                {
+                    "name": "iteration",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                }
+            ],
+            "undo": null,
+            "confirm": true,
+            "approval": null,
+            "log_event": "iteration.start",
+            "who": "iteration.manage, human",
+            "built": false
+        },
+        "iteration_scope_add": {
+            "action": "iteration_scope_add",
+            "section": "Iterations",
+            "endpoint": "/iterations/scope.php",
+            "params": [
+                {
+                    "name": "iteration",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "item",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "reason",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "displaced",
+                    "required": false,
+                    "repeated": false,
+                    "hint": "item"
+                }
+            ],
+            "undo": null,
+            "confirm": true,
+            "approval": null,
+            "log_event": "iteration.scope_add",
+            "who": "scope.authorize, human",
+            "built": false
+        },
+        "iteration_scope_remove": {
+            "action": "iteration_scope_remove",
+            "section": "Iterations",
+            "endpoint": "/iterations/scope.php",
+            "params": [
+                {
+                    "name": "iteration",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "item",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "reason",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                }
+            ],
+            "undo": null,
+            "confirm": false,
+            "approval": null,
+            "log_event": "iteration.scope_remove",
+            "who": "iteration.manage, human",
+            "built": false
+        },
+        "iteration_review_save": {
+            "action": "iteration_review_save",
+            "section": "Iterations",
+            "endpoint": "/iterations/review.php",
+            "params": [
+                {
+                    "name": "iteration",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "review",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "retrospective",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                }
+            ],
+            "undo": "restore prior",
+            "confirm": false,
+            "approval": null,
+            "log_event": "iteration.review",
+            "who": "iteration.manage",
+            "built": false
+        },
+        "iteration_close": {
+            "action": "iteration_close",
+            "section": "Iterations",
+            "endpoint": "/iterations/close.php",
+            "params": [
+                {
+                    "name": "iteration",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "unfinished",
+                    "required": true,
+                    "repeated": true,
+                    "hint": "each item with carry or return"
+                }
+            ],
+            "undo": null,
+            "confirm": true,
+            "approval": null,
+            "log_event": "iteration.close",
+            "who": "iteration.manage, human",
+            "built": false
+        },
+        "iteration_cancel": {
+            "action": "iteration_cancel",
+            "section": "Iterations",
+            "endpoint": "/iterations/cancel.php",
+            "params": [
+                {
+                    "name": "iteration",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "reason",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                }
+            ],
+            "undo": null,
+            "confirm": true,
+            "approval": null,
+            "log_event": "iteration.cancel",
+            "who": "iteration.manage, human",
+            "built": false
+        },
+        "candidate_register": {
+            "action": "candidate_register",
+            "section": "Validation and Releases",
+            "endpoint": "/validation/candidate.php",
+            "params": [
+                {
+                    "name": "item",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "version_ref",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "repository",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "artifact_digest",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "summary",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                }
+            ],
+            "undo": null,
+            "confirm": false,
+            "approval": null,
+            "log_event": "candidate.register",
+            "who": "evidence.attach",
+            "built": false
+        },
+        "evidence_attach": {
+            "action": "evidence_attach",
+            "section": "Validation and Releases",
+            "endpoint": "/validation/test.php",
+            "params": [
+                {
+                    "name": "item",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "candidate",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "criterion",
+                    "required": false,
+                    "repeated": false,
+                    "hint": "one of these is required"
+                },
+                {
+                    "name": "check_key",
+                    "required": false,
+                    "repeated": false,
+                    "hint": "one of these is required"
+                },
+                {
+                    "name": "test_type",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "outcome",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "started_at",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "ended_at",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "environment",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "summary",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "log_ref",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                }
+            ],
+            "undo": null,
+            "confirm": false,
+            "approval": null,
+            "log_event": "test_run.record",
+            "who": "evidence.attach (a business test: business.test, human)",
+            "built": false
+        },
+        "done_check_record": {
+            "action": "done_check_record",
+            "section": "Validation and Releases",
+            "endpoint": "/validation/done.php",
+            "params": [
+                {
+                    "name": "item",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "check_key",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "outcome",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "note",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "na_reason",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                }
+            ],
+            "undo": null,
+            "confirm": false,
+            "approval": null,
+            "log_event": "done_check.record",
+            "who": "backlog.assess, human",
+            "built": false
+        },
+        "dod_save": {
+            "action": "dod_save",
+            "section": "Validation and Releases",
+            "endpoint": "/definition-of-done/save.php",
+            "params": [
+                {
+                    "name": "project",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "checks",
+                    "required": true,
+                    "repeated": true,
+                    "hint": ""
+                },
+                {
+                    "name": "change_note",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                }
+            ],
+            "undo": "— (a new revision)",
+            "confirm": false,
+            "approval": null,
+            "log_event": "definition_of_done.revise",
+            "who": "project.manage",
+            "built": false
+        },
+        "release_save": {
+            "action": "release_save",
+            "section": "Validation and Releases",
+            "endpoint": "/releases/save.php",
+            "params": [
+                {
+                    "name": "project",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "release",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "name",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "environment",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "window_start",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "window_end",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "operator",
+                    "required": false,
+                    "repeated": false,
+                    "hint": "member"
+                },
+                {
+                    "name": "deployment_steps",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "data_changes",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "communication",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "recovery_plan",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                }
+            ],
+            "undo": "restore prior",
+            "confirm": false,
+            "approval": null,
+            "log_event": "release.save",
+            "who": "release.prepare",
+            "built": false
+        },
+        "release_item_add": {
+            "action": "release_item_add",
+            "section": "Validation and Releases",
+            "endpoint": "/releases/item-add.php",
+            "params": [
+                {
+                    "name": "release",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "item",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                }
+            ],
+            "undo": "remove it",
+            "confirm": false,
+            "approval": null,
+            "log_event": "release.item_add",
+            "who": "release.prepare",
+            "built": false
+        },
+        "release_item_remove": {
+            "action": "release_item_remove",
+            "section": "Validation and Releases",
+            "endpoint": "/releases/item-remove.php",
+            "params": [
+                {
+                    "name": "release",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "item",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                }
+            ],
+            "undo": "add it back",
+            "confirm": false,
+            "approval": null,
+            "log_event": "release.item_remove",
+            "who": "release.prepare",
+            "built": false
+        },
+        "release_request_authorization": {
+            "action": "release_request_authorization",
+            "section": "Validation and Releases",
+            "endpoint": "/releases/request.php",
+            "params": [
+                {
+                    "name": "release",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                }
+            ],
+            "undo": null,
+            "confirm": false,
+            "approval": null,
+            "log_event": "release.request_authorization",
+            "who": "release.prepare",
+            "built": false
+        },
+        "release_begin": {
+            "action": "release_begin",
+            "section": "Validation and Releases",
+            "endpoint": "/releases/begin.php",
+            "params": [
+                {
+                    "name": "release",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                }
+            ],
+            "undo": null,
+            "confirm": true,
+            "approval": null,
+            "log_event": "release.begin",
+            "who": "release.execute, human",
+            "built": false
+        },
+        "release_report": {
+            "action": "release_report",
+            "section": "Validation and Releases",
+            "endpoint": "/releases/report.php",
+            "params": [
+                {
+                    "name": "release",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "outcome",
+                    "required": true,
+                    "repeated": false,
+                    "hint": "deployed or failed or rolled_back"
+                },
+                {
+                    "name": "deviations",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "detail",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                }
+            ],
+            "undo": null,
+            "confirm": false,
+            "approval": null,
+            "log_event": "release.report",
+            "who": "release.execute, human",
+            "built": false
+        },
+        "release_verify": {
+            "action": "release_verify",
+            "section": "Validation and Releases",
+            "endpoint": "/releases/verify.php",
+            "params": [
+                {
+                    "name": "release",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "item",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "kind",
+                    "required": true,
+                    "repeated": false,
+                    "hint": "business or technical"
+                },
+                {
+                    "name": "outcome",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "notes",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                }
+            ],
+            "undo": null,
+            "confirm": false,
+            "approval": null,
+            "log_event": "release.verify",
+            "who": "production.verify, human",
+            "built": false
+        },
+        "release_cancel": {
+            "action": "release_cancel",
+            "section": "Validation and Releases",
+            "endpoint": "/releases/cancel.php",
+            "params": [
+                {
+                    "name": "release",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "reason",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                }
+            ],
+            "undo": null,
+            "confirm": true,
+            "approval": null,
+            "log_event": "release.cancel",
+            "who": "release.prepare, human",
+            "built": false
+        },
+        "entry_save": {
+            "action": "entry_save",
+            "section": "Knowledge and documents",
+            "endpoint": "/knowledge/save.php",
+            "params": [
+                {
+                    "name": "module",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "entry",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "section",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "title",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "body",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "content_kind",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "item",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                }
+            ],
+            "undo": "— (a new revision)",
+            "confirm": false,
+            "approval": null,
+            "log_event": "knowledge.revise",
+            "who": "knowledge.propose",
+            "built": false
+        },
+        "propose_knowledge_update": {
+            "action": "propose_knowledge_update",
+            "section": "Knowledge and documents",
+            "endpoint": "/proposals/knowledge.php",
+            "params": [
+                {
+                    "name": "module",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "entry",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "body",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "item",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                }
+            ],
+            "undo": "withdraw",
+            "confirm": false,
+            "approval": null,
+            "log_event": "proposal.create",
+            "who": "agent",
+            "built": false
+        },
+        "entry_mark_stale": {
+            "action": "entry_mark_stale",
+            "section": "Knowledge and documents",
+            "endpoint": "/knowledge/stale.php",
+            "params": [
+                {
+                    "name": "entry",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "reason",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                }
+            ],
+            "undo": "clear",
+            "confirm": false,
+            "approval": null,
+            "log_event": "knowledge.mark_stale",
+            "who": "knowledge.propose",
+            "built": false
+        },
+        "entry_verify": {
+            "action": "entry_verify",
+            "section": "Knowledge and documents",
+            "endpoint": "/knowledge/verify.php",
+            "params": [
+                {
+                    "name": "entry",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "version",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                }
+            ],
+            "undo": null,
+            "confirm": false,
+            "approval": null,
+            "log_event": "knowledge.verify",
+            "who": "knowledge.approve_technical or knowledge.approve_business, human",
+            "built": false
+        },
+        "message_post": {
+            "action": "message_post",
+            "section": "Knowledge and documents",
+            "endpoint": "/conversations/post.php",
+            "params": [
+                {
+                    "name": "conversation",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "subject_type",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "subject",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "body",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                }
+            ],
+            "undo": null,
+            "confirm": false,
+            "approval": null,
+            "log_event": "message.post",
+            "who": "project.comment",
+            "built": false
+        },
+        "attachment_add": {
+            "action": "attachment_add",
+            "section": "Knowledge and documents",
+            "endpoint": "/attachments/save.php",
+            "params": [
+                {
+                    "name": "record_type",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "record",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "file",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "visibility",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                }
+            ],
+            "undo": "delete",
+            "confirm": false,
+            "approval": null,
+            "log_event": "attachment.add",
+            "who": "project.comment",
+            "built": false
+        },
+        "attachment_delete": {
+            "action": "attachment_delete",
+            "section": "Knowledge and documents",
+            "endpoint": "/attachments/delete.php",
+            "params": [
+                {
+                    "name": "attachment",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                }
+            ],
+            "undo": null,
+            "confirm": true,
+            "approval": "deletion",
+            "log_event": "attachment.delete",
+            "who": "the uploader or implementation lead",
+            "built": false
+        },
+        "document_export": {
+            "action": "document_export",
+            "section": "Knowledge and documents",
+            "endpoint": "/documents/export.php",
+            "params": [
+                {
+                    "name": "document_kind",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "subject",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                }
+            ],
+            "undo": null,
+            "confirm": false,
+            "approval": null,
+            "log_event": "document.export",
+            "who": "project.read",
+            "built": false
+        },
+        "peer_pair": {
+            "action": "peer_pair",
+            "section": "Handoff",
+            "endpoint": "/settings/peers/pair.php",
+            "params": [
+                {
+                    "name": "base_url",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "code",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                }
+            ],
+            "undo": "revoke",
+            "confirm": true,
+            "approval": null,
+            "log_event": "peer.pair",
+            "who": "*transfer.operate*, human",
+            "built": false
+        },
+        "peer_revoke": {
+            "action": "peer_revoke",
+            "section": "Handoff",
+            "endpoint": "/settings/peers/revoke.php",
+            "params": [
+                {
+                    "name": "peer",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                }
+            ],
+            "undo": null,
+            "confirm": true,
+            "approval": null,
+            "log_event": "peer.revoke",
+            "who": "*transfer.operate*, human",
+            "built": false
+        },
+        "transfer_prepare": {
+            "action": "transfer_prepare",
+            "section": "Handoff",
+            "endpoint": "/handoff/prepare.php",
+            "params": [
+                {
+                    "name": "project",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "peer",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "exclusions",
+                    "required": false,
+                    "repeated": true,
+                    "hint": ""
+                }
+            ],
+            "undo": "abort",
+            "confirm": true,
+            "approval": null,
+            "log_event": "transfer.prepare",
+            "who": "*transfer.operate* and system owner, human",
+            "built": false
+        },
+        "transfer_freeze": {
+            "action": "transfer_freeze",
+            "section": "Handoff",
+            "endpoint": "/handoff/freeze.php",
+            "params": [
+                {
+                    "name": "transfer",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                }
+            ],
+            "undo": "abort (before commit)",
+            "confirm": true,
+            "approval": null,
+            "log_event": "transfer.freeze",
+            "who": "*transfer.operate*, human",
+            "built": false
+        },
+        "transfer_map_person": {
+            "action": "transfer_map_person",
+            "section": "Handoff",
+            "endpoint": "/handoff/map.php",
+            "params": [
+                {
+                    "name": "transfer",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "source_actor",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "member",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "unmapped",
+                    "required": false,
+                    "repeated": false,
+                    "hint": ""
+                }
+            ],
+            "undo": "restore prior",
+            "confirm": false,
+            "approval": null,
+            "log_event": "transfer.map_person",
+            "who": "(target) system owner, human",
+            "built": false
+        },
+        "transfer_accept": {
+            "action": "transfer_accept",
+            "section": "Handoff",
+            "endpoint": "/handoff/accept.php",
+            "params": [
+                {
+                    "name": "transfer",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                }
+            ],
+            "undo": null,
+            "confirm": true,
+            "approval": null,
+            "log_event": "transfer.accept",
+            "who": "(target) system owner, human",
+            "built": false
+        },
+        "transfer_commit": {
+            "action": "transfer_commit",
+            "section": "Handoff",
+            "endpoint": "/handoff/commit.php",
+            "params": [
+                {
+                    "name": "transfer",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                }
+            ],
+            "undo": null,
+            "confirm": true,
+            "approval": null,
+            "log_event": "transfer.commit",
+            "who": "*transfer.operate*, human",
+            "built": false
+        },
+        "transfer_retry": {
+            "action": "transfer_retry",
+            "section": "Handoff",
+            "endpoint": "/handoff/retry.php",
+            "params": [
+                {
+                    "name": "transfer",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                }
+            ],
+            "undo": null,
+            "confirm": false,
+            "approval": null,
+            "log_event": "transfer.retry",
+            "who": "*transfer.operate*, human",
+            "built": false
+        },
+        "transfer_abort": {
+            "action": "transfer_abort",
+            "section": "Handoff",
+            "endpoint": "/handoff/abort.php",
+            "params": [
+                {
+                    "name": "transfer",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                },
+                {
+                    "name": "reason",
+                    "required": true,
+                    "repeated": false,
+                    "hint": ""
+                }
+            ],
+            "undo": null,
+            "confirm": true,
+            "approval": null,
+            "log_event": "transfer.abort",
+            "who": "*transfer.operate*, human (refused after commit)",
+            "built": false
+        }
+    }
+}

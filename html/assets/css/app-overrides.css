@@ -1,0 +1,160 @@
+/* app-overrides.css — the single sanctioned design-system override file.
+   ALWAYS the last stylesheet on every page, loaded after theme.min.css.
+   Plugin-level corrections to the theme live here and nowhere else.
+
+   VISIBLE SCROLLBARS
+   theme.min.css ships 5px scrollbars with a near-invisible thumb
+   (#e5e7eb on white; #19253f on #121a2d in dark mode) and hides some
+   entirely. Scrollable panels were unusable. These rules force clearly
+   visible, grabbable scrollbars everywhere, in both themes.
+   Never remove these; never use scrollbar-width:none or
+   ::-webkit-scrollbar{display:none}; never overflow:hidden on a
+   content panel. */
+
+* {
+    scrollbar-width: auto;
+    scrollbar-color: #8a94a6 #eef0f3;
+}
+
+::-webkit-scrollbar {
+    width: 12px !important;
+    height: 12px !important;
+    border-radius: 0;
+}
+
+::-webkit-scrollbar-track {
+    background-color: #eef0f3 !important;
+    border-radius: 0;
+}
+
+::-webkit-scrollbar-thumb {
+    background-color: #8a94a6 !important;
+    border-radius: 6px;
+    border: 2px solid #eef0f3;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background-color: #5b6b79 !important;
+}
+
+/* Dark mode (theme state lives on <html> as .app-skin-dark) */
+html.app-skin-dark * {
+    scrollbar-color: #54648a #121a2d;
+}
+
+html.app-skin-dark ::-webkit-scrollbar-track {
+    background-color: #121a2d !important;
+}
+
+html.app-skin-dark ::-webkit-scrollbar-thumb {
+    background-color: #54648a !important;
+    border-color: #121a2d;
+}
+
+html.app-skin-dark ::-webkit-scrollbar-thumb:hover {
+    background-color: #7286b2 !important;
+}
+
+/* ASSISTANT COMMAND BAR (chat-actions skill): fixed bottom bar on every
+   screen, aligned with the content area beside the sidebar; body reserves
+   room so the bar never covers #page-content. The shell measures the bar
+   (ResizeObserver) into --assistant-bar-height; 84px is the fallback. */
+:root { --assistant-bar-height: 84px; }
+body { padding-bottom: var(--assistant-bar-height); }
+.assistant-bar {
+    position: fixed; left: 280px; right: 0; bottom: 0; z-index: 1025;
+    padding: 10px 30px; background: #fff; border-top: 1px solid #e5e7eb;
+    transition: left .3s ease;
+}
+html.minimenu .assistant-bar { left: 100px; }
+@media (max-width: 1024px) { .assistant-bar { left: 0; padding: 8px 12px; } }
+.assistant-reply {
+    max-height: 40vh; overflow-y: auto; margin-bottom: 8px; padding: 10px 14px;
+    background: #f8fafc; border: 1px solid #e5e7eb; border-radius: 8px; font-size: 13px;
+}
+.assistant-bar .input-group .btn { min-height: 44px; }
+.assistant-bar .form-control { min-height: 44px; }
+html.app-skin-dark .assistant-bar { background: #0f172a; border-top-color: #19253f; }
+html.app-skin-dark .assistant-reply { background: #121a2d; border-color: #19253f; }
+@media (max-width: 575px) { .assistant-transcript { width: 100% !important; } }
+
+/* PINNED FOOTER: the shell footer (#page-footer) sits at the bottom of the viewport,
+   directly above the assistant bar, when a screen is shorter than the viewport, and
+   follows the content when the screen is longer. The theme shifts .nxl-container down
+   80px under the fixed header (position: relative; top: 80px), so its minimum height is
+   the viewport less the header and the bar; the content region grows to fill it. */
+.nxl-container { display: flex; flex-direction: column; min-height: calc(100vh - 80px - var(--assistant-bar-height)); }
+.nxl-container > .nxl-content { flex: 1 0 auto; }
+.nxl-container > .footer { margin-top: auto; }
+
+/* ASSISTANT SEND BUTTON: shown only while the command bar is in use.
+   A permanently visible "Send" at the bottom of the screen was being
+   mistaken for the page's Save button (and Save had scrolled out of view).
+   #assistant-send-btn must come AFTER #assistant-input inside the same
+   .input-group, and the input needs a non-empty placeholder: the button is
+   hidden while the input is empty, and shown while anything in the form has
+   focus (including the button itself, so a click is never lost) or the input
+   holds text. Enter still submits. */
+.assistant-form #assistant-input:placeholder-shown ~ #assistant-send-btn { display: none; }
+.assistant-form:focus-within #assistant-input ~ #assistant-send-btn { display: inline-block; }
+
+/* FORM HEADERS: the .page-header of every add/edit form carries the class
+   .page-header-form and data-form="{form id}". It stays pinned under the
+   80px fixed .nxl-header while the form scrolls, so Cancel/Save are always
+   in view at the TOP of the screen, as far as possible from the assistant's
+   Send at the bottom. List, detail and report headers scroll normally.
+   .is-dirty (set by the shell's form guard script) shows the
+   "Unsaved changes" badge and rings the Save button. */
+.page-header.page-header-form { position: sticky; top: 80px; z-index: 1023; }
+.page-header-form .page-header-unsaved { display: none; }
+.page-header-form.is-dirty .page-header-unsaved { display: inline-flex; align-items: center; }
+.page-header-form.is-dirty [type="submit"] { box-shadow: 0 0 0 3px rgba(255, 166, 0, .45); }
+
+/* Phones: a form header shows Cancel/Save inline (not in the theme's
+   slide-out action panel, where Save would be one more tap away), drops
+   the breadcrumb, and truncates the title to one line. Cancel becomes an
+   icon; Save keeps its label. */
+@media (max-width: 767.98px) {
+    .page-header.page-header-form { padding: 8px 12px; min-height: 56px; gap: 8px; }
+    .page-header-form .breadcrumb { display: none; }
+    .page-header-form .page-header-title { border-right: 0 !important; margin-right: 0 !important; padding-right: 0 !important; min-width: 0; }
+    .page-header-form .page-header-title h5 { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 0; }
+    .page-header-form .page-header-left { min-width: 0; flex: 1 1 auto; }
+    .page-header-form .page-header-right-open-toggle,
+    .page-header-form .page-header-right-close-toggle { display: none !important; }
+    .nxl-container .nxl-content .page-header.page-header-form .page-header-right .page-header-right-items {
+        position: static; opacity: 1; visibility: visible; transform: none; width: auto; height: auto;
+        border: 0; background: transparent; box-shadow: none;
+    }
+    .nxl-container .nxl-content .page-header.page-header-form .page-header-right .page-header-right-items .page-header-right-items-wrapper {
+        padding: 0; flex-direction: row; flex-wrap: nowrap;
+    }
+    .page-header-form .page-header-right-items-wrapper .btn:not([type="submit"]) span { display: none; }
+    .page-header-form .page-header-right-items-wrapper .btn:not([type="submit"]) i { margin-right: 0 !important; }
+    .page-header-form .page-header-unsaved { font-size: 0; padding: 6px; }
+    .page-header-form .page-header-unsaved i { font-size: 14px; margin-right: 0 !important; }
+}
+
+/* RECORD PICKER (app/picker.php, shared/picker-rows.php, assets/js/record-picker.js): the one modal that chooses a
+   record. The field's button reads as a form control and truncates; the modal keeps its search box pinned, holds a
+   steady height on a desktop and fills the screen on a phone; rows are touch targets with a visible scrollbar. */
+.record-picker-field .record-picker-open { display: flex; align-items: center; min-width: 0; cursor: pointer; }
+.record-picker-field .record-picker-open .record-picker-label { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.record-picker-field .record-picker-open:disabled { cursor: default; opacity: 1; }
+#record-picker .record-picker-search { position: sticky; top: 0; z-index: 2; background: var(--bs-modal-bg, #fff); }
+html.app-skin-dark #record-picker .record-picker-search { background: #0f172a; }
+#record-picker .record-picker-row { min-height: 44px; padding-top: .625rem; padding-bottom: .625rem; }
+#record-picker .record-picker-row.active .record-picker-detail, #record-picker .record-picker-row.active .badge { color: inherit !important; }
+#record-picker .record-picker-detail { color: var(--bs-secondary-color); }
+#record-picker-results { min-height: 160px; }
+@media (min-width: 768px) {
+    #record-picker .modal-dialog { max-width: 560px; }
+    #record-picker .modal-content { height: 70vh; }
+}
+
+/* APPLICATION SWITCHER (shared/app-switcher.php, K31): the Helpdesk button is a head link with a word beside the icon;
+   the applications menu lists one row per application (or per scope) with the current one marked, not linked. */
+.nxl-header .header-right .nxl-head-link.header-helpdesk { width: auto; gap: 6px; padding-left: 14px; padding-right: 14px; font-size: 12px; font-weight: 600; text-transform: uppercase; }
+.header-apps-menu { min-width: 260px; }
+.header-apps-menu .header-apps-list { max-height: calc(100vh - 260px); overflow-y: auto; }
+.header-apps-menu .dropdown-item.active { background: var(--bs-primary-bg-subtle, rgba(59, 130, 246, .12)); color: inherit; cursor: default; }

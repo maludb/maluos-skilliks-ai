@@ -1,0 +1,10 @@
+[Unit]
+Description=Skilliks AI directory mirror <- the kernel's change feed (one pass)
+After=network.target postgresql.service
+
+[Service]
+Type=oneshot
+User=www-data
+Group=www-data
+WorkingDirectory=/srv/apps/skilliks
+ExecStart=/usr/bin/php /srv/apps/skilliks/bin/directory_sync.php

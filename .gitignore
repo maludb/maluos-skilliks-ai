@@ -1,3 +1,10 @@
 __pycache__/
 *.pyc
 docs/claude-log/
+
+# Secrets, the installation's key and what people upload
+/config/.env
+/config/instance.key
+/storage/
+/mcp/venv/
+*.log

@@ -20,7 +20,8 @@
       "rw": "skilliks_rw",
       "records_ro": "skilliks_records_ro",
       "activity_ro": "skilliks_activity_ro"
-    }
+    },
+    "provision": "deploy/os-provision.sh"
   },
   "env": {
     "required": [
@@ -57,14 +58,8 @@
     ]
   },
   "services": [
-    "deploy/skilliks-records-mcp.service",
-    "deploy/skilliks-activity-mcp.service",
-    "deploy/skilliks-activity-ingest.service",
-    "deploy/skilliks-activity-ingest.timer",
     "deploy/skilliks-directory-sync.service",
-    "deploy/skilliks-directory-sync.timer",
-    "deploy/skilliks-outbox.service",
-    "deploy/skilliks-outbox.timer"
+    "deploy/skilliks-directory-sync.timer"
   ],
   "endpoints": [
     {

@@ -3,6 +3,7 @@
 
   skilliks validate            check methodology/ and say what is wrong
   skilliks outline [AREA]      print the discovery areas, or one area's questions and decisions
+  skilliks export              the validated methodology as one JSON document (bin/seed.php loads it)
 """
 
 import argparse
@@ -20,6 +21,7 @@ def main():
     p.add_argument("--methodology", default=str(ROOT / "methodology"), help="the methodology directory")
     sub = p.add_subparsers(dest="cmd", required=True)
     sub.add_parser("validate")
+    sub.add_parser("export")
     o = sub.add_parser("outline")
     o.add_argument("area", nargs="?")
     args = p.parse_args()
@@ -42,6 +44,12 @@ def main():
 
     if problems:
         sys.exit("skilliks: the methodology has problems; run 'skilliks validate'")
+    if args.cmd == "export":
+        import json
+        for area in doc["areas"]:
+            area.pop("_file", None)
+        print(json.dumps(doc, sort_keys=True, ensure_ascii=False))
+        return
     if not args.area:
         for ar in doc["areas"]:
             n = sum(1 for _ in methodology.questions(ar))
