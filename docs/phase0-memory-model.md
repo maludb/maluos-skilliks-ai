@@ -3,21 +3,20 @@
 The first deliverable of the `htmx-php-builder` build order: the memory model, the questions
 the application exists to answer, the order the features are built in, and how it sits in
 the kernel. It restates nothing from [the specification](maluos-implementation-manager.md);
-it fixes the choices the specification leaves to the build. **It needs the owner's approval
-before Phase 1 (the full schema) starts.**
+it fixes the choices the specification leaves to the build. **Approved by the owner on 2026-12-09** (decisions 15 to 18 of the plan).
 
 The owner said "please begin" (2026-12-09) with decisions A to E of
-[the inventory](m0-platform-inventory.md) unanswered. I have proceeded on my recommendations
-there and marked each use below as *assumed*. Approving this document approves them.
+[the inventory](m0-platform-inventory.md) unanswered. I proceeded on my recommendations
+there; the owner's approval of this document settled A and B.
 
 ## 1. How it sits in the kernel
 
 | | Choice | Why |
 |---|---|---|
 | Kind | An OS application, never standalone | Decision 7: the kernel signs people in everywhere |
-| Catalog key | `implementation` *(assumed, decision B)* | Path `/srv/apps/implementation`, host `implementation.<domain>`, database roles `implementation_rw`, `_records_ro`, `_activity_ro` |
+| Catalog key | `skilliks` (the owner, decision 16) | Path `/srv/apps/skilliks`, host `skilliks.<domain>`, database roles `skilliks_rw`, `_records_ro`, `_activity_ro` |
 | Display name | Skilliks AI on skilliks.ai; Implementation Manager elsewhere | One setting, not two codebases |
-| Scope kind | `none` *(assumed, decision A)* | A kernel scope is a site or department of one business. A customer organization is neither |
+| Scope kind | `none` | A kernel scope is a site or department of one business. A customer organization is neither |
 | Mode | `consultant` or `customer`, one setting chosen at installation (specification 2.1) | Same schema and code; consultant mode allows many organizations and is the only side that can start a handoff |
 
 ### Two layers of roles
@@ -36,7 +35,7 @@ application at all):
 |---|---|---|
 | `participant` | write | Work in the projects one is a member of. Every customer person and consultant holds it |
 | `consultant` | write | Also: create a project in an organization one is assigned to, maintain catalog entries |
-| `implementation_admin` | admin | Also: enrol an organization and assign its first consultant (decision 8), operate handoffs, see installation health. **Sees no project's content without a membership**, and can approve nothing by this role (IAM-03) |
+| `skilliks_admin` | admin | Also: enrol an organization and assign its first consultant (decision 8), operate handoffs, see installation health. **Sees no project's content without a membership**, and can approve nothing by this role (IAM-03) |
 
 **Project roles** (the application's own `membership` rows, the security boundary of every
 query): System Owner, Process Owner, SME, Implementation Lead, Solution Architect, Engineer,
@@ -57,7 +56,7 @@ boolean on the record (APR-01, invariant 4).
 
 | Group | It remembers | Built in |
 |---|---|---|
-| **Who** | organizations; projects with phase, mode and authority generation; the kernel's members (mirror); memberships; delegations | M1 |
+| **Who** | customer organizations; projects with phase, mode and authority generation; the kernel's members (mirror); memberships; delegations | M1 |
 | **Proof** | content revisions; approvals with their type, outcome and conditions; review requests; the audit trail (`activity_log` plus the append-only approval history) | M1 |
 | **Attention** | notifications (the My Work inbox); the outbox | M1 |
 | **Discovery** | the questionnaire version a project started with; answers as revisions with responder, source and confidence; decisions with options, recommendation and owner | M2 |
@@ -151,14 +150,10 @@ provenance is Phase 1's work).
   `activity_log`, `activity_ingest_state`, `mcp_access_tokens`, and the three roles tables.
 - **Reused:** `attachments` (the ledger's, with Spaces' agreed `record_uuid`),
   `notifications`, `notification_prefs`, `notification_outbox`, `agent_dispatches`, `notes`.
-- **A question for the owner, in Phase 1:** Projects already has `projects`, `project_team`,
-  `sprints` and `issues`. Decision 3 says iterations are built here, and the shared-schema
-  rule says a concept a sibling already has takes the sibling's table. An iteration here is
-  recognisably a sprint (goal, dates, state, selection, scope events) but an implementation
-  backlog item carries criteria, evidence and three separate approvals that an issue does
-  not. My proposal: `iterations` reuses the shape of `sprints` under the specification's
-  name with columns appended, `iteration_scope_events` likewise, and `backlog_items` is new.
-  A renamed table is not what the rule allows as written, so this needs the owner's word.
-- **Help Desk's `organizations`** is support's view of a customer's company and is its own
-  data. Ours is the tenant boundary; it is a new table with the same name, which the rule
-  discourages. Alternative name: `customer_organizations`.
+- **Iterations (decision 17):** Projects has `sprints` and `sprint_scope_events`. `iterations`
+  takes the shape of `sprints` under the specification's name with columns appended, and
+  `iteration_scope_events` likewise. `backlog_items` is new: an implementation backlog item
+  carries criteria, evidence and three separate approvals that an issue does not.
+- **`customer_organizations` (decision 18):** Help Desk's `organizations` is support's view of
+  a customer's company. Ours is the tenant boundary, a different concept, so it takes a
+  different name.

@@ -59,6 +59,17 @@ protocol, and everyone continues there. A customer may also stay on skilliks.ai.
     serve (specification 2.1, IAM-03).
 14. **The two documents are published in this repository.**
 
+2026-12-09, on Phase 0:
+
+15. **[Phase 0](phase0-memory-model.md) is approved:** the memory model, the two layers of
+    roles, the slice order. This settles inventory decisions A (the application owns customer
+    organizations, memberships and delegation) and B (a default application first boot
+    installs).
+16. **The catalog key is `skilliks`.**
+17. **`iterations` takes the shape of Projects' `sprints`** under the specification's name,
+    with columns appended; `backlog_items` is a new table.
+18. **The tenant table is `customer_organizations`.**
+
 ### What follows from them
 
 - **Stack:** a MaluOS application to the house contract (PHP, HTMX, PostgreSQL,
@@ -93,7 +104,7 @@ screens.
 | | Milestone | Exit evidence | State |
 |---|---|---|---|
 | M0 | Inspect the platform: adapter inventory, decisions on stack, storage, sign-on, jobs | [m0-platform-inventory.md](m0-platform-inventory.md) | inventory done 2026-12-09; decisions A to E with the owner; sibling schemas not yet surveyed |
-| M1 | Core foundations: installable application, identity and scopes, projects and roles, revisions, audit, My Work | AT-01, AT-04 | [Phase 0](phase0-memory-model.md) written, awaiting the owner's approval |
+| M1 | Core foundations: installable application, identity and scopes, projects and roles, revisions, audit, My Work | AT-01, AT-04 | Phase 0 approved; Phase 1 (schema, tool surface, action manifest) in progress |
 | M2 | Discovery: questionnaire, decisions, Charter and Blueprint, application inventory, installation plan | AT-02, AT-03 | |
 | M3 | Delivery: backlog, dependencies, iterations, evidence, approval gates, release records | AT-05 to AT-10, AT-20 | |
 | M4 | Agents: coordinator and module assignments, a real inference adapter, policy, scoped tools | AT-11, AT-12, AT-22 | blocked on a model key for the development kernel |
@@ -107,15 +118,11 @@ and the two builder plugins on the build host.
 
 The first five are decisions A to E of [the inventory](m0-platform-inventory.md), each with
 my recommendation there. The owner said "please begin" on 2026-12-09 without answering them, so
-[Phase 0](phase0-memory-model.md) proceeds on the recommendations and awaits approval; that
-approval settles A and B. Phase 0 adds two naming questions (its section 5).
+[Phase 0](phase0-memory-model.md) proceeded on the recommendations; its approval settled A and B.
 
-1. **A. Where organizations and project roles live.** The kernel is one business per
-   installation and only its super-admin grants roles. Recommended: the application owns
-   organizations, memberships and delegation, as a stated exception to the house contract.
-2. **B. "Installed with the Business kernel" (INS-02).** Recommended: a default application
-   that first boot installs. Needs a catalog key (proposed: `implementation`) and a decision
-   on the repository's name, since the defaults are fetched as `maludb-os-<key>`.
+1. *(Settled, decision 15.)*
+2. **The repository's name.** The default applications are fetched as `maludb-os-<key>`;
+   this repository is `maluos-skilliks-ai`. Rename it, or teach first boot this one name?
 3. **C. The JSON API (API-01).** Recommended: the house surfaces for people and agents; a
    versioned JSON API only for the handoff exchange and execution callbacks.
 4. **D. Inference.** Recommended: agents run in the kernel; no model key in the application;

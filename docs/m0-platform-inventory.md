@@ -146,8 +146,8 @@ grants a role.
 
 **B. How it is "installed with the kernel" (INS-02).** *Recommended:* as a default
 application, added to `install_default_applications.sh` and first boot's `apps.install`, with
-a catalog key and a row in the kernel's catalog migrations. That needs a catalog key (I
-propose `implementation`) and settles whether this repository keeps its name or follows
+a catalog key and a row in the kernel's catalog migrations. The owner chose the catalog key `skilliks`
+(decision 16). It still has to be settled whether this repository keeps its name or follows
 `maludb-os-<key>`.
 
 **C. The JSON API (API-01).** *Recommended:* the house surfaces for everything a person or
