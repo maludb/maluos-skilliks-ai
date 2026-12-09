@@ -71,6 +71,15 @@ protocol, and everyone continues there. A customer may also stay on skilliks.ai.
     with columns appended; `backlog_items` is a new table.
 18. **The tenant table is `customer_organizations`.**
 
+2026-12-09, on Phase 1:
+
+19. **Phase 1 is approved:** the schema, the tool surface, the action manifest, and the six
+    choices of section 5 of [the design](skilliks-design.md). That settles inventory decisions
+    C (JSON API for the handoff and callbacks only), D (agents run in the kernel) and E (the
+    application's own instance keypair).
+20. **`skilliks.skilliks.ai` is acceptable** as the application's host name on skilliks.ai.
+21. **Build specs for slices 5 onward are written at the start of M2 and M3**, not now.
+
 ### What follows from them
 
 - **Stack:** a MaluOS application to the house contract (PHP, HTMX, PostgreSQL,
@@ -120,8 +129,8 @@ and the two builder plugins on the build host.
 | Builder phase | What | State |
 |---|---|---|
 | 0 | Memory model, questions, slice order, kernel fit | approved 2026-12-09 |
-| 1 | The entire schema (`db/`, 17 migrations, 90 tables, `tests/phase1/run.sh`), the tool surface, the action manifest, `maludb-os.json`, `os/expert.md`, build specs for slices 0 to 4 | **written; awaits the owner** |
-| 2 | Sign-on, the shell, health, idempotent install (slice 0) | after Phase 1 is approved |
+| 1 | The entire schema (`db/`, 17 migrations, 90 tables, `tests/phase1/run.sh`), the tool surface, the action manifest, `maludb-os.json`, `os/expert.md`, build specs for slices 0 to 4 | approved 2026-12-09 |
+| 2 | Sign-on, the shell, health, idempotent install (slice 0) | in progress |
 | 3 | Slices 1 to 4 (M1), then 5 onward | |
 | 4 | The two MCP servers and the kernel wiring | |
 
@@ -144,12 +153,7 @@ my recommendation there. The owner said "please begin" on 2026-12-09 without ans
 1. *(Settled, decision 15.)*
 2. **The repository's name.** The default applications are fetched as `maludb-os-<key>`;
    this repository is `maluos-skilliks-ai`. Rename it, or teach first boot this one name?
-3. **C. The JSON API (API-01).** Recommended: the house surfaces for people and agents; a
-   versioned JSON API only for the handoff exchange and execution callbacks.
-4. **D. Inference.** Recommended: agents run in the kernel; no model key in the application;
-   spend reservation recorded as unmet until the kernel offers it.
-5. **E. Trust between two installations.** Recommended: the application's own instance
-   keypair, paired once by a code.
+3. *(C, D and E: settled, decision 19.)*
 6. **Where does a consulting firm live in the model?** (Follows from decision 13.) Proposed:
    no firm entity in the MVP. The super-admin of skilliks.ai enrols a customer organization
    and assigns its first consultant, who invites the others.
@@ -158,7 +162,4 @@ my recommendation there. The owner said "please begin" on 2026-12-09 without ans
    nobody else at the customer is invited until the System Owner has signed in.
 8. **The questionnaire, the decisions and the readiness checks in `methodology/`** await the
    owner's review.
-9. **Phase 1** awaits approval, with the six choices listed in section 5 of
-   [the design](skilliks-design.md).
-10. **The host name.** A catalog key of `skilliks` on the domain skilliks.ai gives
-    `skilliks.skilliks.ai`. Acceptable, or should the application answer on another label there?
+

@@ -33,9 +33,8 @@ continuous improvement.
   `skilliks`; design in `docs/skilliks-design.md`; every screen and action in
   `docs/skilliks-action-manifest.md`; every read tool in `docs/skilliks-mcp-tool-surface.md`;
   one build spec per slice in `docs/build-specs/`.
-- **The schema is designed as a whole** (`db/`, 17 migrations; awaiting the owner's approval of
-  Phase 1 as of 2026-12-09). Once approved, changing it during a slice is exceptional and needs
-  the owner's word. `tests/phase1/run.sh` loads it into a scratch
+- **The schema is approved as a whole** (`db/`, 17 migrations; the owner, 2026-12-09).
+  Changing it during a slice is exceptional and needs the owner's word. `tests/phase1/run.sh` loads it into a scratch
   database (needs sudo to postgres) and checks the rules it enforces; run it after any change
   to `db/`. Every table's provenance (reuse or new) is in its migration's header.
 - **Three things are never bypassed in code:** every query goes through a membership
