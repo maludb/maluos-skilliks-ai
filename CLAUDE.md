@@ -20,3 +20,17 @@ requirements.
 - **Test:** `python3 -m unittest discover -s tests`. A new validator rule gets a test in
   `tests/test_methodology.py` that breaks the shipped methodology in that one way.
 - GitHub: `maludb/maluos-skilliks-ai`. Nothing goes under `github.com/maluos` (not ours).
+
+## The development kernel (the MaluOS build host, set up 2026-12-09)
+
+- The packaged kernel (`maludb-os-core`, `maludb-api`, `maluos-firstboot`) provisioned by
+  `/etc/maluos/firstboot.yaml`: domain `skilliks.test` over http, names on loopback in
+  `/etc/hosts` (`os.`, `app.`, the bare name). Kernel API `http://127.0.0.1:8080/api/v1/health`,
+  code `/var/www`, applications under `/srv/apps/<catalog_key>`. No other application is
+  installed (`apps.install: []`).
+- Super-admin `admin@skilliks.test`; the password is in
+  `/var/lib/maluos/secrets/business-os/admin-password` (root only; never print it).
+- No model key is set, so no agent can run there yet.
+- The builder plugins are clones in `~/htmx-php-builder` and `~/maludb-os-integration`,
+  installed in Claude Code at user scope. Build with `htmx-php-builder`'s `new-app` and
+  `os-application`; install beside the kernel with `maludb-os-integration`'s `os-install`.
