@@ -87,6 +87,11 @@ each step; the owner has not reviewed them.
 5. **Only the consultant answers.** No guest access, no links sent to the client's people.
 6. **The name is Skilliks AI.**
 
+7. **skilliks.ai will be a MaluOS installation, but does not exist yet.** The owner installs a
+   new MaluOS for it once there is a working version. Consultants are then signed in by its
+   kernel, as on any installation; the application carries no accounts of its own. Until then
+   the application is developed and proven on a development installation.
+
 ### What follows from them
 
 - **Stack:** because the application must run on a client's MaluOS installation after phase 5
@@ -104,11 +109,8 @@ each step; the owner has not reviewed them.
 
 ## Open questions for the owner
 
-1. **Sign-in on skilliks.ai.** Is skilliks.ai itself a MaluOS installation, with consultants
-   signed in by its kernel, or does the application carry its own accounts there?
-   *Recommendation:* a MaluOS installation, so there is one way of signing in everywhere.
-2. **Who creates a tenant?** Self-service sign-up on skilliks.ai, or we enrol each consulting
+1. **Who creates a tenant?** Self-service sign-up on skilliks.ai, or we enrol each consulting
    firm by hand? *Recommendation:* by hand first.
-3. **After the move,** who works in the project on the client's installation: the consultant
+2. **After the move,** who works in the project on the client's installation: the consultant
    only (as before), or the client's people too now that they have sign-in?
-4. **Visibility.** The repository is private; the siblings are mostly public.
+3. **Visibility.** The repository is private; the siblings are mostly public.
