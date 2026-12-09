@@ -1,6 +1,7 @@
 # Skilliks AI: the plan
 
-Started 2026-12-09. Status: project set up, methodology drafted as data, no application yet.
+Started 2026-12-09. Status: project set up, methodology drafted as data, the first decisions
+taken (below), no application yet.
 The owner said the six steps are "not all inclusive" and that more requirements follow; this
 plan is written to be added to.
 
@@ -13,8 +14,9 @@ phase has a survey that answers that phase's fundamental questions, and a phase 
 its exit criteria are met and signed off.
 
 **Who uses it:** a consulting team, or a single consultant, starting a project for a small to
-mid-sized company. The client's people (project owner, department heads, subject-matter
-experts, module owners) take part: they answer, review and sign off.
+mid-sized company. Only consultants sign in. The client's people (project owner, department
+heads, subject-matter experts, module owners) are recorded, interviewed and named as
+approvers, but the consultant enters what they say.
 
 ## The methodology (the owner's steps, 2026-12-09)
 
@@ -61,32 +63,52 @@ each step; the owner has not reviewed them.
 | | Milestone | State |
 |---|---|---|
 | 0 | Repository, methodology as data, validator, this plan | done 2026-12-09 |
-| 1 | The owner's further requirements and the decisions below; data model | next |
+| 1 | The owner's further requirements; data model, tenancy and the project export format | next |
 | 2 | Application shell: projects, the phase board, surveys rendered and saved, the registry | |
 | 3 | Gates: exit criteria, sign-off, a phase report the client can read | |
 | 4 | Phase 5 hand-off: the topology answers drive the installers (`maluos-dbserver-setup`, office setup) | |
-| 5 | Sprints: backlog per module, sprint planning and review, status reports | |
-| 6 | The "AI" of the name: see question 4 | |
+| 5 | Sprints, built here: backlog per module, sprint planning and review, status reports | |
+| 5b | Move a project to the client's installation: export, import, continue there | |
+| 6 | The AI features (decision 4) | |
+
+## Decisions (the owner, 2026-12-09)
+
+1. **It runs as a shared consultant system at skilliks.ai.** One hosted installation serves
+   many consultants and consulting firms, each with many client projects.
+2. **After phase 5 a project preferably moves to the client's hardware and continues there**,
+   but a client may stay on skilliks.ai. So the same application must also run on a client's
+   MaluOS installation, and a project must be movable whole.
+3. **Sprints are built here.** `maludb-os-projects` is for the projects a client runs for its
+   own customers; it is not the delivery tool for the implementation.
+4. **The AI features**, all four candidates: an agent that conducts a survey as an interview
+   and fills in the answers; drafting answers from documents the client supplies; checking exit
+   criteria and pointing at gaps; proposing modules from phases 2 and 3. (The owner's answer was
+   "agree with recommendations"; I had listed candidates, so I have read it as all four.)
+5. **Only the consultant answers.** No guest access, no links sent to the client's people.
+6. **The name is Skilliks AI.**
+
+### What follows from them
+
+- **Stack:** because the application must run on a client's MaluOS installation after phase 5
+  (decision 2), it is built as a MaluOS application to the house contract: PHP, HTMX,
+  PostgreSQL, `maludb-os-integration`. skilliks.ai is then one installation of it among many.
+- **Tenancy:** on skilliks.ai a consulting firm (or a lone consultant) is a tenant; a project
+  belongs to one tenant and a consultant sees only their tenant's projects. On a client's
+  installation there is one tenant and, normally, one project.
+- **A project is a portable unit:** project, methodology version, answers with history,
+  registry, sign-offs and sprints export to one file and import into another installation,
+  keeping ids. After the move the skilliks.ai copy is closed or read-only, never a second
+  live copy.
+- **Sign-off is recorded, not performed:** the consultant records that the approver signed
+  off, when, and how (a meeting, an email), since the approver does not sign in.
 
 ## Open questions for the owner
 
-1. **Where does it run?** Phase 5 installs the client's core application, so the tool lives on
-   the consulting side for phases 1 to 4. Either (a) an application on the consulting firm's own
-   MaluOS (the house contract: PHP, HTMX, PostgreSQL, signed in by the kernel), or (b) a
-   stand-alone program a single consultant can run on a laptop with no estate.
-   *Recommendation:* (a)'s stack with its own sign-in as a fallback, so one code base serves
-   both; a single consultant is in the stated audience and may have no estate.
-2. **What happens to a project after phase 5?** Does it stay on the consultant's side, or does
-   the project (registry, answers, modules) move into the client's new installation?
-3. **Sprints and the Projects application.** `maludb-os-projects` already exists. Does phase 6
-   run sprints here, or hand the modules to Projects and link to it?
-   *Recommendation:* decide after seeing what Projects covers; do not build sprints twice.
-4. **What does "AI" mean here?** Candidates: an agent that conducts the survey as an interview
-   and fills in the answers; drafting answers from documents the client supplies; checking
-   exit criteria and pointing at gaps; proposing modules from phases 2 and 3.
-5. **Who answers?** Only the consultant, typing during a meeting, or also the client's people
-   through a link sent to them (which needs guest access)?
-6. **The name.** "Skilliks AI" is my reading of the repository name; correct the spelling and
-   capitals if they differ.
-7. **Visibility.** The repository was created private. The sibling repositories are mostly
-   public; say if this one should be.
+1. **Sign-in on skilliks.ai.** Is skilliks.ai itself a MaluOS installation, with consultants
+   signed in by its kernel, or does the application carry its own accounts there?
+   *Recommendation:* a MaluOS installation, so there is one way of signing in everywhere.
+2. **Who creates a tenant?** Self-service sign-up on skilliks.ai, or we enrol each consulting
+   firm by hand? *Recommendation:* by hand first.
+3. **After the move,** who works in the project on the client's installation: the consultant
+   only (as before), or the client's people too now that they have sign-in?
+4. **Visibility.** The repository is private; the siblings are mostly public.

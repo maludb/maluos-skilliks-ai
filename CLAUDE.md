@@ -12,9 +12,11 @@ requirements.
   Reword prompts freely; never rename or reuse an id.
 - **The survey questions are a draft** written from the owner's one-line description of each
   step. Treat the owner's wording as the authority when it arrives.
-- **No application stack is chosen yet** (plan, question 1). Do not scaffold a web application
-  until the owner answers; the house standard for MaluOS applications is PHP, HTMX and
-  PostgreSQL under the `maludb-os-integration` contract.
+- **Decided (docs/plan.md, "Decisions"):** a shared system at skilliks.ai for many consulting
+  firms; a project can move whole to the client's MaluOS after phase 5; so it is a MaluOS
+  application (PHP, HTMX, PostgreSQL, the `maludb-os-integration` contract), multi-tenant, with
+  project export/import. Only consultants sign in. Sprints are built here, not in
+  `maludb-os-projects`.
 - **Test:** `python3 -m unittest discover -s tests`. A new validator rule gets a test in
   `tests/test_methodology.py` that breaks the shipped methodology in that one way.
 - GitHub: `maludb/maluos-skilliks-ai`. Nothing goes under `github.com/maluos` (not ours).
