@@ -53,6 +53,17 @@ continuous improvement.
 - Super-admin `admin@skilliks.test`; the password is in
   `/var/lib/maluos/secrets/business-os/admin-password` (root only; never print it).
 - No model key is set, so no agent can run there yet.
+- **The application is installed there** (2026-12-09): `http://skilliks.skilliks.test`,
+  `/srv/apps/skilliks`, database `skilliks_skilliks`, kernel application id 27. Upgrade it with
+  `sudo git -C /srv/apps/skilliks pull` then
+  `sudo php /var/www/bin/app_install.php apply /home/maludb/maluos-skilliks-ai --by admin@skilliks.test --domain skilliks.test`.
+  The installer's `plan` is NOT read-only on this kernel version: it creates the roles and an
+  empty database. It refuses to register while a declared endpoint does not answer, so
+  `maludb-os.json` declares only what is built (`docs/build-specs/registration-held-back.md`).
+- **Tests:** `tests/phase1/run.sh` (schema rules) and `tests/phase2/run.sh` (sign-on and shell,
+  no kernel needed) use scratch databases and need sudo to postgres. `tests/phase2/browser.mjs`
+  drives the shell in a headless browser; run it after any change to the layout. `php -S` needs
+  `-t html` with `tests/router.php`, which mirrors `deploy/apache-skilliks.conf`: change both.
 - The builder plugins are clones in `~/htmx-php-builder` and `~/maludb-os-integration`,
   installed in Claude Code at user scope. Build with `htmx-php-builder`'s `new-app` and
   `os-application`; install beside the kernel with `maludb-os-integration`'s `os-install`.

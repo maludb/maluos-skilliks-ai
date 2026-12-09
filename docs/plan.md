@@ -130,7 +130,7 @@ and the two builder plugins on the build host.
 |---|---|---|
 | 0 | Memory model, questions, slice order, kernel fit | approved 2026-12-09 |
 | 1 | The entire schema (`db/`, 17 migrations, 90 tables, `tests/phase1/run.sh`), the tool surface, the action manifest, `maludb-os.json`, `os/expert.md`, build specs for slices 0 to 4 | approved 2026-12-09 |
-| 2 | Sign-on, the shell, health, idempotent install (slice 0) | in progress |
+| 2 | Sign-on, the shell, health, idempotent install (slice 0) | built, tested (`tests/phase2/run.sh`, 50 checks) and installed on the development kernel 2026-12-09; **awaits the owner's review of the running shell** |
 | 3 | Slices 1 to 4 (M1), then 5 onward | |
 | 4 | The two MCP servers and the kernel wiring | |
 
@@ -144,7 +144,31 @@ Phase 1 closes. Specs exist for the five M1 slices (0 to 4). The specs for slice
 written at the start of M2 and M3, against a shell and an exemplar that then exist; writing
 them now would be writing them blind.
 
+## Installed on the development kernel (2026-12-09)
+
+`http://skilliks.skilliks.test`, at `/srv/apps/skilliks`, database `skilliks_skilliks`, kernel
+application id 27, internal port 8100. Installed with the kernel's `app_install.php apply`, which
+proved a real hand-off (landed) and its replay (refused). Registered: the web UI and the health
+endpoint. Not yet: the MCP endpoints, the roles, the expert
+([what the manifest holds back](build-specs/registration-held-back.md)).
+
+Two things follow from the roles not being published yet (the kernel reads them through the
+records MCP server's `app_roles` tool, which is builder Phase 4):
+
+- **Nobody can be granted a role.** Only the kernel's super-admin can open the application today.
+- So the smallest piece of Phase 4, a records MCP server that answers `app_roles` and nothing
+  else, is pulled forward to the start of slice 1, where the first people other than the
+  super-admin are needed.
+
+To upgrade the installed copy: `sudo git -C /srv/apps/skilliks pull`, then the same `apply`.
+
 ## Open questions for the owner
+
+0. **The admin grant (the owner, 2026-12-09: "edwardhonour@gmail.com gets the admin role").** Not
+   made: the kernel's directory has one person, `admin@skilliks.test`, and no member with that
+   address; and a role cannot be granted until the roles are published (above). The account
+   Claude Code runs under is `edward.honour@gmail.com`, with a dot: which address is meant? A
+   member is created in the kernel by its super-admin, not by this application.
 
 The first five are decisions A to E of [the inventory](m0-platform-inventory.md), each with
 my recommendation there. The owner said "please begin" on 2026-12-09 without answering them, so
