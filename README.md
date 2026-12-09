@@ -1,39 +1,42 @@
 # Skilliks AI
 
-A project management system for [MaluOS](https://github.com/maludb/maluos) that carries an
-implementation from its very first day: before there is a module list or an installation,
-starting with who the stakeholders are.
+The MaluOS Implementation Manager: the application that carries a small or mid-sized company
+from the first discovery conversation, before it has any installation, into a
+customer-controlled [MaluOS](https://github.com/maludb/maluos) implementation, and then
+supports continuous improvement. It preserves the business context, the architecture
+decisions, the backlog, the tests, the approvals and the module knowledge all the way.
 
-It is for a consulting team, or a single consultant, starting a project for a small to
-mid-sized company. The implementation methodology is an ordered set of phases; each phase has a
-survey that answers its fundamental questions and exit criteria that say when it is finished.
+It runs in two modes from one codebase:
 
-| # | Phase |
+- **Consultant mode**, at skilliks.ai: many isolated customer organizations, each with its
+  projects and the consultants assigned to it. Discovery happens here.
+- **Customer mode**, on the customer's own MaluOS: installed with the Business kernel. The
+  project is handed over whole, with its history, and continues there.
+
+| Document | What it is |
 |---|---|
-| 1 | Identify the project owner and high-level stakeholders |
-| 2 | Determine the network topology: on-premises, cloud, hybrid; local or API inference |
-| 3 | Identify the business structure, department experts and module owners |
-| 4 | Identify the project modules |
-| 5 | Install the core application |
-| 6 | Begin sprints |
+| [docs/maluos-implementation-methodology.md](docs/maluos-implementation-methodology.md) | The methodology: lifecycle, roles, decision rights, the iterative process, the six records |
+| [docs/maluos-implementation-manager.md](docs/maluos-implementation-manager.md) | The build specification: requirements, acceptance tests AT-01 to AT-22, milestones M0 to M6 |
+| [docs/plan.md](docs/plan.md) | Where the build stands, the owner's decisions, the open questions |
+| [docs/methodology-format.md](docs/methodology-format.md) | The format of the seed data in `methodology/` |
 
-**Status (2026-12-09):** the project is set up and the methodology is drafted as data. There is
-no application yet. See [docs/plan.md](docs/plan.md).
+**Status (2026-12-09):** specification received; the discovery questionnaire is drafted as
+data. There is no application yet. See [docs/plan.md](docs/plan.md).
 
 ## What is here
 
 ```
-methodology/    the phases and their surveys, as YAML (docs/methodology-format.md)
+methodology/    the discovery questionnaire, its decisions, the project phases, the Definition of Done
 skilliks/       the loader and validator
 bin/skilliks    validate the methodology, print it
 tests/          python3 -m unittest discover -s tests
-docs/plan.md    the plan, the milestones and the open questions
+docs/           the methodology, the specification, the plan
 ```
 
 ```
-bin/skilliks validate        # ok: 6 phases, 69 questions
-bin/skilliks outline         # the phases
-bin/skilliks outline 2       # one phase's survey and exit criteria
+bin/skilliks validate        # ok: 9 areas, 79 questions, 22 decisions
+bin/skilliks outline         # the discovery areas
+bin/skilliks outline 5       # one area's questions and the decisions they lead to
 ```
 
 Needs Python 3.12 or later and PyYAML (`python3-yaml`).

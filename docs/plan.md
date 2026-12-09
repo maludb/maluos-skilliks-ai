@@ -1,122 +1,130 @@
 # Skilliks AI: the plan
 
-Started 2026-12-09. Status: project set up, methodology drafted as data, the first decisions
-taken (below), no application yet.
-The owner said the six steps are "not all inclusive" and that more requirements follow; this
-plan is written to be added to.
+Started 2026-12-09. Status: specification received and adopted; the discovery questionnaire
+is drafted as data; no application yet.
 
-## What it is
+## The authority
 
-A project management system for MaluOS that carries an implementation from the very beginning:
-before there is a module list, before there is an installation, starting with who the
-stakeholders are. It encodes our implementation methodology as an ordered set of phases. Each
-phase has a survey that answers that phase's fundamental questions, and a phase is finished when
-its exit criteria are met and signed off.
+Two documents from the owner (both dated 2026-12-08, added here 2026-12-09) define the
+product, and this plan does not restate them:
 
-**Who uses it:** a consulting team, or a single consultant, starting a project for a small to
-mid-sized company. Only consultants sign in. The client's people (project owner, department
-heads, subject-matter experts, module owners) are recorded, interviewed and named as
-approvers, but the consultant enters what they say.
+- [The methodology](maluos-implementation-methodology.md): the eight-step lifecycle, the
+  roles and decision rights, the iterative delivery process, the six records.
+- [The specification](maluos-implementation-manager.md): the requirements (IAM, APR, UX, DIS,
+  ARC, APP, INS, BLG, ITR, VAL, REL, KNO, DOC, AGT, API, XFR, NFR), the acceptance tests
+  AT-01 to AT-22 and the milestones M0 to M6.
 
-## The methodology (the owner's steps, 2026-12-09)
+Where this plan or anything in `methodology/` disagrees with them, they win. This plan
+records only where the build stands, the owner's decisions, and what is open.
 
-| # | Phase | The survey settles | It produces |
-|---|---|---|---|
-| 1 | Project owner and stakeholders | who owns, sponsors, approves and must be heard | people |
-| 2 | Network topology and inference | on-premises, cloud or hybrid; local or API inference; the machines | sites, nodes, existing systems |
-| 3 | Business structure, experts and owners | departments, the expert in each, module owner candidates | departments, people |
-| 4 | Project modules | the modules, each with an owner, scope and order | modules |
-| 5 | Install the core application | what was installed where, and the proof it works | environments |
-| 6 | Begin sprints | how delivery runs; the first sprint | sprints |
+## What it is, in one paragraph
 
-The phases live in `methodology/` as YAML, one file each (format: `methodology-format.md`).
-The survey questions there are **my draft**, written from the owner's one-line description of
-each step; the owner has not reviewed them.
+Skilliks AI is the MaluOS Implementation Manager. skilliks.ai is its consultant mode: a
+MaluOS installation holding many isolated customer organizations, where discovery is done
+before the customer has anything installed. When the customer's Business kernel is installed,
+the Manager is installed with it, the project is handed over under the authority-transfer
+protocol, and everyone continues there. A customer may also stay on skilliks.ai.
 
-## Principles
+## Decisions (the owner)
 
-1. **The methodology is data.** Adding a phase or a question is an edit to `methodology/`, checked
-   by `bin/skilliks validate`. The application renders whatever is there. The owner will add
-   steps; that must not mean code.
-2. **Answers become records.** A person named in phase 1 is the same person chosen as a module
-   owner in phase 4. Surveys feed a registry (people, departments, sites, nodes, systems,
-   modules) that later phases pick from instead of retyping.
-3. **Phases are gates.** A phase has exit criteria and a named approver. A later phase may be
-   opened early, but the project shows what it stands on that is not yet signed off.
-4. **A project keeps the methodology version it started with.** Changing the methodology does
-   not rewrite the questions of a project in flight; a project is moved forward deliberately.
-5. **It must work before the client has anything.** Phase 5 installs the core application, so
-   phases 1 to 4 cannot depend on the client's installation existing.
+2026-12-09, first session:
 
-## Shape of the data (first sketch)
-
-- `project`: the client, the engagement, the methodology version, its state.
-- `phase_state`: per project and phase: not started, in progress, awaiting sign-off, signed
-  off; who signed and when.
-- `answer`: per project and question: the value, who gave it, when; history kept.
-- Registry tables, one per record kind: `person` (with the roles they hold on the project),
-  `department`, `site`, `node`, `system`, `module`, `environment`, `sprint`.
-- `exit_check`: per project and exit criterion: met or not, by whom, with a note.
-
-## Milestones
-
-| | Milestone | State |
-|---|---|---|
-| 0 | Repository, methodology as data, validator, this plan | done 2026-12-09 |
-| 1 | The owner's further requirements; data model, tenancy and the project export format | next |
-| 2 | Application shell: projects, the phase board, surveys rendered and saved, the registry | |
-| 3 | Gates: exit criteria, sign-off, a phase report the client can read | |
-| 4 | Phase 5 hand-off: the topology answers drive the installers (`maluos-dbserver-setup`, office setup) | |
-| 5 | Sprints, built here: backlog per module, sprint planning and review, status reports | |
-| 5b | Move a project to the client's installation: export, import, continue there | |
-| 6 | The AI features (decision 4) | |
-
-## Decisions (the owner, 2026-12-09)
-
-1. **It runs as a shared consultant system at skilliks.ai.** One hosted installation serves
-   many consultants and consulting firms, each with many client projects.
-2. **After phase 5 a project preferably moves to the client's hardware and continues there**,
-   but a client may stay on skilliks.ai. So the same application must also run on a client's
-   MaluOS installation, and a project must be movable whole.
-3. **Sprints are built here.** `maludb-os-projects` is for the projects a client runs for its
-   own customers; it is not the delivery tool for the implementation.
-4. **The AI features**, all four candidates: an agent that conducts a survey as an interview
-   and fills in the answers; drafting answers from documents the client supplies; checking exit
-   criteria and pointing at gaps; proposing modules from phases 2 and 3. (The owner's answer was
-   "agree with recommendations"; I had listed candidates, so I have read it as all four.)
-5. **Only the consultant answers.** No guest access, no links sent to the client's people.
+1. **It runs as a shared system at skilliks.ai**, serving many consultants and consulting
+   firms, each with many customer projects.
+2. **After the baseline is installed a project preferably moves to the customer's hardware**,
+   but a customer may stay on skilliks.ai.
+3. **Iterations (sprints) are built here.** `maludb-os-projects` is for the projects a
+   customer runs for its own customers.
+4. *(Superseded by section 8 of the specification.)* The AI features are the Implementation
+   Coordinator Agent and the Module Specialist Agents, with the tool contract given there.
+5. *(Reversed, decision 12.)* Only the consultant answers.
 6. **The name is Skilliks AI.**
-
-7. **skilliks.ai will be a MaluOS installation, but does not exist yet.** The owner installs a
-   new MaluOS for it once there is a working version. Consultants are then signed in by its
-   kernel, as on any installation; the application carries no accounts of its own. Until then
-   the application is developed and proven on a development installation.
-8. **Tenants are enrolled by hand** on skilliks.ai; no self-service sign-up for now.
-9. **After the move everyone works on the client's installation**: the client's people sign in
-   there alongside the consultant. Decision 5 (only the consultant answers) describes
-   skilliks.ai, where the client's people have no sign-in.
+7. **skilliks.ai will be a MaluOS installation, but does not exist yet.** The owner installs
+   it once there is a working version. Its kernel signs people in; the application carries no
+   accounts of its own. Until then the application is built and proven on the development
+   kernel (see `CLAUDE.md`).
+8. **Organizations are enrolled by hand** on skilliks.ai; no self-service sign-up for now.
+9. **After the handoff everyone works on the customer's installation**, the consultant by
+   delegated access granted there.
 10. **The repository is public.**
+
+2026-12-09, on receiving the two documents:
+
+11. **Skilliks AI is the Implementation Manager** of the specification; skilliks.ai is its
+    consultant mode.
+12. **The customer's people sign in on skilliks.ai before the handoff.** Approvals are made
+    by the authenticated, authorized person and never recorded on their behalf (APR-01).
+13. **The tenant is the customer organization.** A consulting firm is not a tenant: its
+    consultants hold explicit memberships in each customer organization and project they
+    serve (specification 2.1, IAM-03).
+14. **The two documents are published in this repository.**
 
 ### What follows from them
 
-- **Stack:** because the application must run on a client's MaluOS installation after phase 5
-  (decision 2), it is built as a MaluOS application to the house contract: PHP, HTMX,
-  PostgreSQL, `maludb-os-integration`. skilliks.ai is then one installation of it among many.
-- **Tenancy:** on skilliks.ai a consulting firm (or a lone consultant) is a tenant; a project
-  belongs to one tenant and a consultant sees only their tenant's projects. On a client's
-  installation there is one tenant and, normally, one project.
-- **A project is a portable unit:** project, methodology version, answers with history,
-  registry, sign-offs and sprints export to one file and import into another installation,
-  keeping ids. After the move the skilliks.ai copy is closed or read-only, never a second
-  live copy.
-- **Sign-off is recorded on skilliks.ai, performed on the client's installation:** on
-  skilliks.ai the consultant records that the approver signed off, when, and how (a meeting, an
-  email), since the approver does not sign in. After the move the approver signs off in person.
-- **People become users at the move:** the registry's people (project owner, module owners,
-  experts) are matched to the client installation's directory on import, and their project
-  roles decide what each may do: a module owner accepts their module's sprint work, the
-  approver signs off phases.
+- **Stack:** a MaluOS application to the house contract (PHP, HTMX, PostgreSQL,
+  `maludb-os-integration`), which is the direction section 15 of the specification proposes.
+- **Vocabulary:** the specification's, everywhere: System Owner, Business Process Owner, SME,
+  Implementation Lead, Iteration (never Sprint as an entity), Backlog Item, Release.
+- **A consulting firm still needs a home.** With the customer as tenant, "which consultants
+  belong to which firm, and who may assign them to a customer" has no place in the
+  specification's model. See the open questions.
+
+## The methodology as data
+
+`methodology/` holds the seed the application loads into a new project (format:
+`methodology-format.md`): nine discovery areas with 79 questions, the 22 decisions those
+answers lead to (each owned by a role and written into the Charter or the Blueprint), the
+five project phases with their readiness checks, and the Definition of Done.
+
+The questions are regrouped from my first draft into the nine areas DIS-01 names, extended
+with the specification's minimum seed topics (DIS-02). **They, the decisions and the
+readiness checks are my draft; the owner has not reviewed them.** Phase 5 and 6 of the first
+draft (the install record, the first sprint) are no longer questions: they are the
+installation checks (INS-03) and the Iteration Record.
+
+The six record templates (DOC-01) will be added to `methodology/` as data in M2 and M6. The
+state machines and approval rules are code.
+
+## Milestones
+
+The specification's, section 14. Each ends with its acceptance tests passing, not with
+screens.
+
+| | Milestone | Exit evidence | State |
+|---|---|---|---|
+| M0 | Inspect the platform: adapter inventory, decisions on stack, storage, sign-on, jobs | [m0-platform-inventory.md](m0-platform-inventory.md) | inventory done 2026-12-09; decisions A to E with the owner; sibling schemas not yet surveyed |
+| M1 | Core foundations: installable application, identity and scopes, projects and roles, revisions, audit, My Work | AT-01, AT-04 | next |
+| M2 | Discovery: questionnaire, decisions, Charter and Blueprint, application inventory, installation plan | AT-02, AT-03 | |
+| M3 | Delivery: backlog, dependencies, iterations, evidence, approval gates, release records | AT-05 to AT-10, AT-20 | |
+| M4 | Agents: coordinator and module assignments, a real inference adapter, policy, scoped tools | AT-11, AT-12, AT-22 | blocked on a model key for the development kernel |
+| M5 | Continuity: package, staged import, the authority protocol, identity mapping | AT-14 to AT-19 | needs a second installation to hand over to |
+| M6 | Operational readiness: knowledge and document exports, backup and restore, accessibility, benchmark, the full journey | AT-13, AT-21, the end-to-end demonstration | |
+
+Done before the specification arrived: the repository, the validator, the development kernel
+and the two builder plugins on the build host.
 
 ## Open questions for the owner
 
-None at present. The survey questions in `methodology/` still await the owner's review.
+The first five are decisions A to E of [the inventory](m0-platform-inventory.md), each with
+my recommendation there. M1 cannot start its schema before A and B.
+
+1. **A. Where organizations and project roles live.** The kernel is one business per
+   installation and only its super-admin grants roles. Recommended: the application owns
+   organizations, memberships and delegation, as a stated exception to the house contract.
+2. **B. "Installed with the Business kernel" (INS-02).** Recommended: a default application
+   that first boot installs. Needs a catalog key (proposed: `implementation`) and a decision
+   on the repository's name, since the defaults are fetched as `maludb-os-<key>`.
+3. **C. The JSON API (API-01).** Recommended: the house surfaces for people and agents; a
+   versioned JSON API only for the handoff exchange and execution callbacks.
+4. **D. Inference.** Recommended: agents run in the kernel; no model key in the application;
+   spend reservation recorded as unmet until the kernel offers it.
+5. **E. Trust between two installations.** Recommended: the application's own instance
+   keypair, paired once by a code.
+6. **Where does a consulting firm live in the model?** (Follows from decision 13.) Proposed:
+   no firm entity in the MVP. The super-admin of skilliks.ai enrols a customer organization
+   and assigns its first consultant, who invites the others.
+7. **How does the customer's first person get an account on skilliks.ai?** Proposed: the
+   consultant invites the System Owner by email, the kernel creates an external member, and
+   nobody else at the customer is invited until the System Owner has signed in.
+8. **The questionnaire, the decisions and the readiness checks in `methodology/`** await the
+   owner's review.

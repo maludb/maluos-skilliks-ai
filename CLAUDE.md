@@ -1,25 +1,35 @@
 # maluos-skilliks-ai
 
-Skilliks AI: a project management system for MaluOS built around our implementation
-methodology, for consultants starting a project at a small to mid-sized company. Plan,
-milestones and open questions: `docs/plan.md`. Read it first; the owner is still adding
-requirements.
+Skilliks AI is the MaluOS Implementation Manager: it carries a small to mid-sized company from
+consultant-hosted discovery into a customer-controlled MaluOS implementation and on into
+continuous improvement.
 
-- **The methodology is data.** Phases, survey questions and exit criteria live in
-  `methodology/` (format: `docs/methodology-format.md`). A new step or question is an edit
-  there, never code. Run `bin/skilliks validate` after every edit.
-- **Ids are permanent.** A phase `key` and a question `id` are what stored answers hang on.
-  Reword prompts freely; never rename or reuse an id.
-- **The survey questions are a draft** written from the owner's one-line description of each
-  step. Treat the owner's wording as the authority when it arrives.
-- **Decided (docs/plan.md, "Decisions"):** a shared system at skilliks.ai for many consulting
-  firms; a project can move whole to the client's MaluOS after phase 5; so it is a MaluOS
-  application (PHP, HTMX, PostgreSQL, the `maludb-os-integration` contract), multi-tenant, with
-  project export/import. Only consultants sign in. Sprints are built here, not in
-  `maludb-os-projects`.
+- **The authority is two documents from the owner:** `docs/maluos-implementation-methodology.md`
+  (the method) and `docs/maluos-implementation-manager.md` (the build specification: requirement
+  ids, acceptance tests AT-01 to AT-22, milestones M0 to M6). Do not edit them; where anything
+  else disagrees, they win. `docs/plan.md` holds only the state of the build, the owner's
+  decisions and the open questions. Read all three first.
+- **Use the specification's vocabulary:** System Owner, Business Process Owner, SME,
+  Implementation Lead, Iteration (there is no Sprint entity), Backlog Item, Release. Cite the
+  requirement id (BLG-05, XFR-03) in code comments, tests and commits that implement one.
+- **Decided:** skilliks.ai is the consultant mode; the tenant is the customer organization and
+  consultants hold memberships per customer and project; the customer's people sign in and
+  approve for themselves, nobody approves on another's behalf; it is a MaluOS application
+  (PHP, HTMX, PostgreSQL, the `maludb-os-integration` contract).
+- **Do not invent kernel interfaces** (specification section 1). Check the platform inventory
+  in `docs/m0-platform-inventory.md` and the kernel source before integrating; a mock adapter
+  is labelled as one and never counts as done.
+- **The seed methodology is data.** The discovery questionnaire, its decisions, the project
+  phases and the Definition of Done live in `methodology/` (format:
+  `docs/methodology-format.md`). A new question or decision is an edit there, never code. Run
+  `bin/skilliks validate` after every edit. State machines and approval rules are code.
+- **Ids are permanent.** An area `key`, a question `id` and a decision `id` are what stored
+  answers hang on. Reword freely; never rename or reuse an id.
+- **The questions, decisions and readiness checks are a draft** the owner has not reviewed.
 - **Test:** `python3 -m unittest discover -s tests`. A new validator rule gets a test in
   `tests/test_methodology.py` that breaks the shipped methodology in that one way.
-- GitHub: `maludb/maluos-skilliks-ai`. Nothing goes under `github.com/maluos` (not ours).
+- GitHub: `maludb/maluos-skilliks-ai`, public. Nothing goes under `github.com/maluos` (not
+  ours). `docs/claude-log/` is session transcripts and is not committed.
 
 ## The development kernel (the MaluOS build host, set up 2026-12-09)
 
