@@ -1,0 +1,77 @@
+key: business_structure
+order: 3
+title: Business structure, experts and owners
+purpose: >
+  Map the client's business as it is run: its departments, the
+  subject-matter expert in each, and the people who can own a part of the
+  project. Module owners are chosen here and bound to modules in phase 4.
+depends_on: [stakeholders]
+produces: [department, person]
+exit:
+  - Every department in scope is listed with its head
+  - Every department in scope has a named subject-matter expert with time agreed
+  - The candidates for module owner are named
+
+survey:
+  - section: Structure
+    questions:
+      - id: legal_entities
+        type: longtext
+        prompt: Is the business one company or several? List the entities and how they relate.
+      - id: departments
+        type: list
+        prompt: What are the departments?
+        required: true
+        record: department
+        fields:
+          - {id: name, type: text, prompt: Department, required: true}
+          - {id: head, type: person, prompt: Who runs it, role: department_head}
+          - {id: people, type: number, prompt: Number of people}
+          - {id: in_scope, type: boolean, prompt: "In scope for this project?"}
+          - {id: does, type: longtext, prompt: "What the department does, in one or two sentences"}
+      - id: org_chart_exists
+        type: boolean
+        prompt: Is there a current organisation chart?
+
+  - section: Subject-matter experts
+    questions:
+      - id: smes
+        type: list
+        prompt: Who knows each department's work best?
+        required: true
+        record: person
+        fields:
+          - {id: name, type: text, prompt: Name, required: true}
+          - {id: department, type: text, prompt: Department, required: true}
+          - {id: expertise, type: longtext, prompt: What they know that nobody else does}
+          - id: availability
+            type: choice
+            prompt: Time they can give the project
+            options: [an hour a week, half a day a week, a day a week, more]
+          - {id: manager_agreed, type: boolean, prompt: "Has their manager agreed to that time?"}
+
+  - section: How the work flows
+    questions:
+      - id: core_processes
+        type: list
+        prompt: Which processes cross department lines (order to cash, hire to retire, and so on)?
+        fields:
+          - {id: name, type: text, prompt: Process, required: true}
+          - {id: departments, type: text, prompt: Departments involved}
+          - {id: pain, type: longtext, prompt: Where it hurts today}
+      - id: decision_style
+        type: choice
+        prompt: How are decisions that cross departments made?
+        options: [the owner decides, department heads agree, a committee, nobody is sure]
+
+  - section: Module owner candidates
+    questions:
+      - id: module_owner_candidates
+        type: list
+        prompt: Who could own a part of the project (decide its scope, accept its delivery)?
+        required: true
+        record: person
+        fields:
+          - {id: name, type: text, prompt: Name, required: true}
+          - {id: department, type: text, prompt: Department}
+          - {id: authority, type: boolean, prompt: "Can they accept work without asking someone else?"}

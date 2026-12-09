@@ -1,0 +1,100 @@
+key: stakeholders
+order: 1
+title: Project owner and stakeholders
+purpose: >
+  Establish who owns the project, who pays for it, who decides, and who must
+  be kept informed, before anything else is discussed.
+produces: [person]
+exit:
+  - One project owner is named and has confirmed the role
+  - An executive sponsor is named (may be the project owner)
+  - The person who signs off each phase is named
+  - The consulting lead is named
+
+survey:
+  - section: The client
+    questions:
+      - id: client_name
+        type: text
+        prompt: What is the legal name of the company?
+        required: true
+      - id: client_industry
+        type: text
+        prompt: What business is the company in?
+      - id: client_headcount
+        type: choice
+        prompt: How many people work there?
+        options: [1-10, 11-50, 51-200, 201-500, more than 500]
+      - id: project_goal
+        type: longtext
+        prompt: In the owner's words, what should be different when this project is finished?
+        required: true
+      - id: project_trigger
+        type: longtext
+        prompt: Why now? What event or deadline started this project?
+
+  - section: Ownership
+    questions:
+      - id: project_owner
+        type: person
+        prompt: Who is the project owner (the one person accountable for the result)?
+        required: true
+        role: project_owner
+      - id: executive_sponsor
+        type: person
+        prompt: Who is the executive sponsor (the person who authorises the budget)?
+        required: true
+        role: executive_sponsor
+      - id: phase_approver
+        type: person
+        prompt: Who signs off the end of each phase?
+        required: true
+        role: approver
+      - id: stakeholders
+        type: list
+        prompt: Who else has a stake in the outcome?
+        record: person
+        fields:
+          - {id: name, type: text, prompt: Name, required: true}
+          - {id: title, type: text, prompt: Job title}
+          - {id: email, type: text, prompt: Email}
+          - id: interest
+            type: choice
+            prompt: Their stake
+            options: [decides, must be consulted, must be informed, can block]
+          - {id: concern, type: longtext, prompt: "What they most want, or most fear"}
+
+  - section: The consulting team
+    questions:
+      - id: consulting_lead
+        type: person
+        prompt: Who leads the engagement for the consulting team?
+        required: true
+        role: consulting_lead
+      - id: consulting_team
+        type: list
+        prompt: Who else is on the consulting team?
+        record: person
+        fields:
+          - {id: name, type: text, prompt: Name, required: true}
+          - {id: role, type: text, prompt: Role on this project}
+
+  - section: Constraints
+    questions:
+      - id: target_date
+        type: date
+        prompt: Is there a date the project must be live by?
+      - id: budget_known
+        type: boolean
+        prompt: Is a budget approved?
+      - id: budget_range
+        type: text
+        prompt: What is the approved budget or range?
+        when: {question: budget_known, is: true}
+      - id: decision_cadence
+        type: choice
+        prompt: How often can the project owner meet the consulting team?
+        options: [daily, twice a week, weekly, every two weeks]
+      - id: known_risks
+        type: longtext
+        prompt: What could stop this project, as the owner sees it today?

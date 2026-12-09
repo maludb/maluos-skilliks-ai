@@ -1,0 +1,72 @@
+key: core_install
+order: 5
+title: Install the core application
+purpose: >
+  Install the core application on the machines named in phase 2, prove it,
+  and hand the project owner a working sign-in. This phase is a checklist of
+  work as much as a survey: the survey records what was installed and where.
+depends_on: [topology, modules]
+produces: [environment]
+exit:
+  - Every machine in the phase 2 list is installed and reports healthy
+  - The project owner and each module owner can sign in
+  - Backups run and one restore has been proven
+  - The administrator's credentials are held by the client, not the consulting team
+
+survey:
+  - section: Readiness
+    questions:
+      - id: machines_ready
+        type: boolean
+        prompt: Is every machine from phase 2 delivered and reachable?
+        required: true
+      - id: dns_ready
+        type: boolean
+        prompt: Do the names resolve and are the certificates issued?
+      - id: install_window
+        type: date
+        prompt: When is the install scheduled?
+      - id: installer
+        type: person
+        prompt: Who performs the install?
+        required: true
+        role: installer
+
+  - section: What was installed
+    questions:
+      - id: environments
+        type: list
+        prompt: Which environments now exist?
+        required: true
+        record: environment
+        fields:
+          - id: name
+            type: choice
+            prompt: Environment
+            required: true
+            options: [production, staging, development]
+          - {id: url, type: text, prompt: Address}
+          - {id: version, type: text, prompt: Release installed}
+          - {id: installed_on, type: date, prompt: Installed on}
+      - id: admin_holder
+        type: person
+        prompt: Who at the client holds the administrator's credentials?
+        required: true
+        role: client_admin
+
+  - section: Proof
+    questions:
+      - id: sign_in_proven
+        type: boolean
+        prompt: Have the project owner and every module owner signed in?
+        required: true
+      - id: backup_proven
+        type: boolean
+        prompt: Has a backup been restored successfully?
+        required: true
+      - id: inference_proven
+        type: boolean
+        prompt: Does a model answer through the route chosen in phase 2?
+      - id: open_issues
+        type: longtext
+        prompt: What is still open after the install?

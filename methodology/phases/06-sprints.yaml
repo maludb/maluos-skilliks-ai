@@ -1,0 +1,65 @@
+key: sprints
+order: 6
+title: Begin sprints
+purpose: >
+  Agree how delivery runs, then run it: the length of a sprint, who attends
+  what, what "done" means, and the first sprint's content. From here the
+  project is sprints against the modules of phase 4.
+depends_on: [core_install]
+produces: [sprint]
+repeats: true   # the kickoff survey is answered once; a sprint is opened many times
+exit:
+  - The sprint length and ceremonies are agreed
+  - The definition of done is written and the module owners accept it
+  - The first sprint is planned, with a goal and a module
+
+survey:
+  - section: How delivery runs
+    questions:
+      - id: sprint_length
+        type: choice
+        prompt: How long is a sprint?
+        required: true
+        options: [one week, two weeks, three weeks, four weeks]
+      - id: first_sprint_start
+        type: date
+        prompt: When does the first sprint start?
+        required: true
+      - id: review_attendees
+        type: longtext
+        prompt: Who attends the sprint review?
+      - id: definition_of_done
+        type: longtext
+        prompt: What must be true for a piece of work to be called done?
+        required: true
+      - id: acceptance
+        type: choice
+        prompt: Who accepts a module's work?
+        options: [the module owner, the module owner and the project owner, the project owner]
+      - id: change_control
+        type: longtext
+        prompt: How is a change of scope asked for, and who approves it?
+
+  - section: The first sprint
+    questions:
+      - id: first_sprint_module
+        type: text
+        prompt: Which module does the first sprint work on?
+        required: true
+      - id: first_sprint_goal
+        type: longtext
+        prompt: What is the first sprint's goal, in one sentence the owner would recognise?
+        required: true
+      - id: first_sprint_risks
+        type: longtext
+        prompt: What could keep the first sprint from its goal?
+
+  - section: Reporting
+    questions:
+      - id: status_report
+        type: choice
+        prompt: How often does the project owner get a written status?
+        options: [every sprint, weekly, monthly]
+      - id: status_audience
+        type: longtext
+        prompt: Who else receives it?

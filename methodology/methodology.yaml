@@ -1,0 +1,26 @@
+# The implementation methodology, as data. The application renders these
+# phases; nothing about a phase is written in code. Format: docs/methodology-format.md.
+# Check with: bin/skilliks validate
+version: 1
+name: MaluOS implementation methodology
+status: draft   # the owner's six steps (2026-12-09); "not all inclusive", more to come
+
+# Kinds of record a survey can produce. Later phases refer to them
+# (a module's owner is a person; a person belongs to a department).
+records:
+  person:       A stakeholder, subject-matter expert or owner, at the client or on the consulting team
+  site:         A place the client works from or keeps machines in
+  system:       An existing system the project must replace, keep or integrate with
+  node:         A machine, on-premises or in a cloud, that the installation will use
+  department:   A unit of the client's business
+  module:       A unit of the project with one owner and its own scope
+  environment:  An installed copy of the core application
+  sprint:       A time-boxed unit of delivery
+
+phases:
+  - phases/01-stakeholders.yaml
+  - phases/02-topology.yaml
+  - phases/03-business-structure.yaml
+  - phases/04-modules.yaml
+  - phases/05-core-install.yaml
+  - phases/06-sprints.yaml

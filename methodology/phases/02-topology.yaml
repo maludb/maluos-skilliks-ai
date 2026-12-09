@@ -1,0 +1,125 @@
+key: topology
+order: 2
+title: Network topology and inference
+purpose: >
+  Decide where the installation runs and where its models run: on the
+  client's premises, in a cloud, or both; local inference, API inference,
+  or both. The answers fix the shape of the install in phase 5.
+depends_on: [stakeholders]
+produces: [site, node, system]
+exit:
+  - The hosting model is chosen and the project owner has agreed to it
+  - The inference model is chosen, with the data that may and may not leave the premises
+  - Every machine the install needs is listed, with who provides it and by when
+  - The person who administers the network is named
+
+survey:
+  - section: Hosting
+    questions:
+      - id: hosting_model
+        type: choice
+        prompt: Where will the installation run?
+        required: true
+        options: [on-premises, cloud, hybrid]
+      - id: cloud_provider
+        type: multi
+        prompt: Which cloud providers?
+        when: {question: hosting_model, in: [cloud, hybrid]}
+        options: [AWS, Azure, Google Cloud, Oracle Cloud, a hosting company, other]
+      - id: sites
+        type: list
+        prompt: Which sites does the client work from?
+        record: site
+        fields:
+          - {id: name, type: text, prompt: Site name, required: true}
+          - {id: location, type: text, prompt: City and country}
+          - {id: people, type: number, prompt: People at the site}
+          - {id: has_server_room, type: boolean, prompt: "Can it house servers?"}
+      - id: hybrid_split
+        type: longtext
+        prompt: What stays on the premises and what goes to the cloud?
+        when: {question: hosting_model, is: hybrid}
+
+  - section: Network
+    questions:
+      - id: network_admin
+        type: person
+        prompt: Who administers the client's network?
+        required: true
+        role: network_admin
+      - id: internet_facing
+        type: boolean
+        prompt: Must any part be reachable from the internet?
+      - id: domain_name
+        type: text
+        prompt: Which domain name will the installation use?
+      - id: tls_termination
+        type: choice
+        prompt: Who terminates TLS?
+        options: [the installation itself, the client's proxy, a cloud load balancer, not decided]
+      - id: remote_access
+        type: choice
+        prompt: How do people outside the office reach it?
+        options: [they do not, VPN, public names, the estate overlay]
+      - id: identity_provider
+        type: choice
+        prompt: Where do the client's people sign in today?
+        options: [Microsoft 365, Google Workspace, Active Directory, another directory, nowhere central]
+
+  - section: Inference
+    questions:
+      - id: inference_model
+        type: choice
+        prompt: Where will the models run?
+        required: true
+        options: [local inference, API inference, both]
+      - id: api_providers
+        type: multi
+        prompt: Which model providers?
+        when: {question: inference_model, in: [API inference, both]}
+        options: [Anthropic, OpenAI, Google, Ollama cloud, other]
+      - id: gpu_hardware
+        type: longtext
+        prompt: What GPU hardware exists or will be bought?
+        when: {question: inference_model, in: [local inference, both]}
+      - id: data_residency
+        type: longtext
+        prompt: Which data may never leave the client's premises or country?
+        required: true
+      - id: regulations
+        type: multi
+        prompt: Which rules apply to the client's data?
+        options: [GDPR, HIPAA, PCI DSS, SOC 2, ISO 27001, an industry regulator, none known]
+
+  - section: Machines and existing systems
+    questions:
+      - id: nodes
+        type: list
+        prompt: Which machines will the installation use?
+        record: node
+        fields:
+          - {id: name, type: text, prompt: Name, required: true}
+          - id: role
+            type: choice
+            prompt: Role
+            options: [kernel server, database server, application server, inference node, desk]
+          - id: where
+            type: choice
+            prompt: Where
+            options: [on-premises, cloud]
+          - {id: provided_by, type: text, prompt: Who provides it}
+          - {id: ready_by, type: date, prompt: Ready by}
+      - id: existing_systems
+        type: list
+        prompt: Which existing systems must the project replace, keep or connect to?
+        record: system
+        fields:
+          - {id: name, type: text, prompt: System, required: true}
+          - id: fate
+            type: choice
+            prompt: What happens to it
+            options: [replace, keep and integrate, keep untouched, retire]
+          - {id: owner, type: text, prompt: Who runs it today}
+      - id: backup_policy
+        type: longtext
+        prompt: How are backups taken today, and what must the new installation meet?
