@@ -93,7 +93,7 @@ screens.
 | | Milestone | Exit evidence | State |
 |---|---|---|---|
 | M0 | Inspect the platform: adapter inventory, decisions on stack, storage, sign-on, jobs | [m0-platform-inventory.md](m0-platform-inventory.md) | inventory done 2026-12-09; decisions A to E with the owner; sibling schemas not yet surveyed |
-| M1 | Core foundations: installable application, identity and scopes, projects and roles, revisions, audit, My Work | AT-01, AT-04 | next |
+| M1 | Core foundations: installable application, identity and scopes, projects and roles, revisions, audit, My Work | AT-01, AT-04 | [Phase 0](phase0-memory-model.md) written, awaiting the owner's approval |
 | M2 | Discovery: questionnaire, decisions, Charter and Blueprint, application inventory, installation plan | AT-02, AT-03 | |
 | M3 | Delivery: backlog, dependencies, iterations, evidence, approval gates, release records | AT-05 to AT-10, AT-20 | |
 | M4 | Agents: coordinator and module assignments, a real inference adapter, policy, scoped tools | AT-11, AT-12, AT-22 | blocked on a model key for the development kernel |
@@ -106,7 +106,9 @@ and the two builder plugins on the build host.
 ## Open questions for the owner
 
 The first five are decisions A to E of [the inventory](m0-platform-inventory.md), each with
-my recommendation there. M1 cannot start its schema before A and B.
+my recommendation there. The owner said "please begin" on 2026-12-09 without answering them, so
+[Phase 0](phase0-memory-model.md) proceeds on the recommendations and awaits approval; that
+approval settles A and B. Phase 0 adds two naming questions (its section 5).
 
 1. **A. Where organizations and project roles live.** The kernel is one business per
    installation and only its super-admin grants roles. Recommended: the application owns

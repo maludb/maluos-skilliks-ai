@@ -11,10 +11,9 @@ is the inventory, taken 2026-12-09 on the development kernel.
 marked ✓ against the source myself. The others are the agent's reading and should be
 confirmed when the adapter they concern is built.
 
-**Not yet inspected:** the sibling applications' schemas (`maludb-os-projects`, `-gl`,
-`-spaces`, `-helpdesk`, `-consultant-tracking`). None is cloned or installed on this host,
-and the contract requires that survey before any table is designed (`INT/shared-schema.md`).
-It is the first task of M1.
+**Sibling schemas:** none is installed on this host. Six were read from their repositories
+for Phase 0 ([phase0-memory-model.md](phase0-memory-model.md), section 5); the table-by-table
+provenance the contract requires (`INT/shared-schema.md`) is Phase 1's work.
 
 ## Summary
 
@@ -139,7 +138,7 @@ grants a role.
   own tables, with scope kind `none`. The kernel authenticates and supplies the people (a
   customer's people as external members on skilliks.ai); the super-admin grants only the
   right to use the application at all. The same schema then runs in both modes and moves
-  intact in a handoff. It is a deliberate exception to "structure is the kernel's".
+  intact in a handoff. *Correction, same day:* this is the house pattern, not an exception. Projects keeps `project_team` and Spaces `space_members` beside their kernel roles; see [phase0-memory-model.md](phase0-memory-model.md), section 1.
 - *Alternative:* one kernel department per customer as the scope. It keeps the contract, but
   every membership becomes a super-admin action, the customer's own installation would need
   an artificial department to hold its one organization, and delegation still needs
