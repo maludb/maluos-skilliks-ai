@@ -2,7 +2,7 @@
 """skilliks: work with the methodology from the command line.
 
   skilliks validate            check methodology/ and say what is wrong
-  skilliks outline [PHASE]     print the phases, or one phase's survey
+  skilliks outline [AREA]      print the discovery areas, or one area's questions and decisions
 """
 
 import argparse
@@ -21,7 +21,7 @@ def main():
     sub = p.add_subparsers(dest="cmd", required=True)
     sub.add_parser("validate")
     o = sub.add_parser("outline")
-    o.add_argument("phase", nargs="?")
+    o.add_argument("area", nargs="?")
     args = p.parse_args()
 
     try:
@@ -35,26 +35,27 @@ def main():
             print(line, file=sys.stderr)
         if problems:
             sys.exit(1)
-        n = sum(1 for ph in doc["phases"] for _ in methodology.questions(ph))
-        print(f"ok: {len(doc['phases'])} phases, {n} questions")
+        n = sum(1 for ar in doc["areas"] for _ in methodology.questions(ar))
+        d = sum(len(ar["decisions"]) for ar in doc["areas"])
+        print(f"ok: {len(doc['areas'])} areas, {n} questions, {d} decisions")
         return
 
     if problems:
         sys.exit("skilliks: the methodology has problems; run 'skilliks validate'")
-    if not args.phase:
-        for ph in doc["phases"]:
-            n = sum(1 for _ in methodology.questions(ph))
-            after = ", after " + ", ".join(ph["depends_on"]) if ph.get("depends_on") else ""
-            print(f"{ph['order']}. {ph['title']}  [{ph['key']}: {n} questions{after}]")
+    if not args.area:
+        for ar in doc["areas"]:
+            n = sum(1 for _ in methodology.questions(ar))
+            print(f"{ar['order']}. {ar['title']}  [{ar['key']}: {n} questions, {len(ar['decisions'])} decisions]")
+        print("\nProject phases: " + ", ".join(ph["key"] for ph in doc["project_phases"]))
         return
-    for ph in doc["phases"]:
-        if args.phase in (ph["key"], str(ph["order"])):
+    for ar in doc["areas"]:
+        if args.area in (ar["key"], str(ar["order"])):
             break
     else:
-        sys.exit(f"skilliks: no phase '{args.phase}'")
-    print(f"{ph['order']}. {ph['title']}\n\n{ph['purpose'].strip()}\n")
+        sys.exit(f"skilliks: no area '{args.area}'")
+    print(f"{ar['order']}. {ar['title']}\n\n{ar['purpose'].strip()}\n")
     section = None
-    for title, q in methodology.questions(ph):
+    for title, q in methodology.questions(ar):
         if title != section:
             section = title
             print(f"{title}")
@@ -63,12 +64,13 @@ def main():
         if "when" in q:
             w = q["when"]
             cond = f"  (if {w['question']} is {w['in'] if 'in' in w else w['is']})"
-        print(f"  {mark} {q['prompt']}  <{q['type']}>{cond}")
+        unit = f", {q['unit']}" if "unit" in q else ""
+        print(f"  {mark} {q['prompt']}  <{q['type']}{unit}>{cond}")
         for field in q.get("fields") or []:
             print(f"        - {field['prompt']}  <{field['type']}>")
-    print("\nThe phase is finished when:")
-    for line in ph["exit"]:
-        print(f"  - {line}")
+    print("\nDecisions these answers lead to:")
+    for d in ar["decisions"]:
+        print(f"  - {d['question']}  [{d['owner']}, {d['record']}]")
 
 
 if __name__ == "__main__":

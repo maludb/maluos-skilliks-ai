@@ -1,0 +1,67 @@
+key: topology
+order: 4
+title: Server topology
+purpose: >
+  The machines: how the database, the applications and inference are
+  distributed, the capacity they need, the environments, and who operates
+  them. Methodology step 1, second half. What is recorded here is the
+  planned design; what is later observed is recorded separately.
+produces: [component]
+decisions:
+  - id: server_architecture
+    question: Which machines, in which roles and places, make up the system?
+    owner: system_owner
+    record: blueprint
+    informed_by: [distribution, components, environments, capacity_notes]
+  - id: operator
+    question: Who is the named Platform Operator?
+    owner: system_owner
+    record: blueprint
+    informed_by: [platform_operator, operator_kind]
+
+survey:
+  - section: Distribution
+    questions:
+      - id: distribution
+        type: choice
+        prompt: How are the database and the applications distributed?
+        required: true
+        options: [one server for everything, one database server and one application server, one database server and several application servers, not decided]
+      - id: components
+        type: list
+        prompt: Which machines will the system use?
+        required: true
+        record: component
+        fields:
+          - {id: name, type: text, prompt: Name, required: true}
+          - id: role
+            type: choice
+            prompt: Role
+            options: [kernel server, database server, application server, inference node, desk]
+          - id: where
+            type: choice
+            prompt: Where
+            options: [on premises, cloud]
+          - {id: site, type: text, prompt: "Site, if on premises"}
+          - {id: provided_by, type: text, prompt: Who provides it}
+          - {id: ready_by, type: date, prompt: Ready by}
+      - id: environments
+        type: multi
+        prompt: Which environments will exist?
+        required: true
+        options: [development, test, production]
+      - id: capacity_notes
+        type: longtext
+        prompt: What is known about data volume, growth and peak load?
+
+  - section: Operation
+    questions:
+      - id: platform_operator
+        type: person
+        prompt: Who is the Platform Operator (installs and operates the environments)?
+        required: true
+        role: platform_operator
+      - id: operator_kind
+        type: choice
+        prompt: Who is that?
+        options: [the consultant, a service provider, the customer's administrator]

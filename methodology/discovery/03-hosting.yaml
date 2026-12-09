@@ -1,0 +1,77 @@
+key: hosting
+order: 3
+title: Hosting
+purpose: >
+  Where the system runs and what it must survive: the deployment profile,
+  the customer's sites, how people reach it, and what must keep working
+  without the internet. Methodology step 1, first half.
+produces: [site]
+decisions:
+  - id: deployment_profile
+    question: Which deployment profile does the customer adopt?
+    owner: system_owner
+    record: blueprint
+    informed_by: [deployment_profile, cloud_provider, offline_needs, sites]
+  - id: access_design
+    question: How do people reach the system, and how do they sign in?
+    owner: solution_architect
+    record: blueprint
+    informed_by: [internet_facing, domain_name, tls_termination, remote_access, identity_provider]
+
+survey:
+  - section: Profile
+    questions:
+      - id: deployment_profile
+        type: choice
+        prompt: Which deployment profile fits?
+        required: true
+        options: [cloud, hybrid, local AI with cloud escalation]
+      - id: cloud_provider
+        type: multi
+        prompt: Which cloud providers?
+        when: {question: deployment_profile, is: cloud}
+        options: [AWS, Azure, Google Cloud, Oracle Cloud, a hosting company, other]
+      - id: offline_needs
+        type: longtext
+        prompt: What must continue to work when the internet is down?
+        required: true
+
+  - section: Sites and users
+    questions:
+      - id: sites
+        type: list
+        prompt: Which sites does the customer work from?
+        record: site
+        fields:
+          - {id: name, type: text, prompt: Site name, required: true}
+          - {id: location, type: text, prompt: City and country}
+          - {id: people, type: number, prompt: People at the site}
+          - {id: has_server_room, type: boolean, prompt: "Can it house servers?"}
+      - id: concurrent_users
+        type: number
+        unit: users
+        prompt: How many people will use the system at the same time, at the busiest?
+
+  - section: Access
+    questions:
+      - id: network_admin
+        type: person
+        prompt: Who administers the customer's network today?
+      - id: internet_facing
+        type: boolean
+        prompt: Must any part be reachable from the internet?
+      - id: domain_name
+        type: text
+        prompt: Which domain name will the installation use?
+      - id: tls_termination
+        type: choice
+        prompt: Who terminates TLS?
+        options: [the installation itself, the customer's proxy, a cloud load balancer, not decided]
+      - id: remote_access
+        type: choice
+        prompt: How do people outside the office reach it?
+        options: [they do not, VPN, public names, the estate overlay]
+      - id: identity_provider
+        type: choice
+        prompt: Where do the customer's people sign in today?
+        options: [Microsoft 365, Google Workspace, Active Directory, another directory, nowhere central]

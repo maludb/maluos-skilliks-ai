@@ -1,0 +1,110 @@
+key: people
+order: 2
+title: People and authority
+purpose: >
+  Who holds each role of the methodology, who may decide what, and who
+  knows the work. One person may hold several roles; knowing a workflow
+  does not by itself give authority to approve changes to it.
+produces: [person, department]
+decisions:
+  - id: role_assignments
+    question: Who holds each role, and who are the delegates?
+    owner: system_owner
+    record: charter
+    informed_by: [system_owner, implementation_lead, solution_architect, process_owners, smes]
+  - id: decision_authority
+    question: Who orders the backlog, who accepts changes, and who may authorize a release?
+    owner: system_owner
+    record: charter
+    informed_by: [process_owners, release_delegate, decision_style]
+
+survey:
+  - section: Ownership
+    questions:
+      - id: system_owner
+        type: person
+        prompt: Who is the System Owner (accountable for goals, funding, scope and production authorization)?
+        required: true
+        role: system_owner
+      - id: release_delegate
+        type: person
+        prompt: Does the System Owner delegate release authority for routine changes? To whom?
+      - id: stakeholders
+        type: list
+        prompt: Who else has a stake in the outcome?
+        record: person
+        fields:
+          - {id: name, type: text, prompt: Name, required: true}
+          - {id: title, type: text, prompt: Job title}
+          - {id: email, type: text, prompt: Email}
+          - id: interest
+            type: choice
+            prompt: Their stake
+            options: [decides, must be consulted, must be informed, can block]
+          - {id: concern, type: longtext, prompt: "What they most want, or most fear"}
+
+  - section: The business
+    questions:
+      - id: departments
+        type: list
+        prompt: What are the departments?
+        required: true
+        record: department
+        fields:
+          - {id: name, type: text, prompt: Department, required: true}
+          - {id: head, type: person, prompt: Who runs it}
+          - {id: people, type: number, prompt: Number of people}
+          - {id: in_scope, type: boolean, prompt: "In scope for this implementation?"}
+          - {id: does, type: longtext, prompt: "What the department does, in one or two sentences"}
+      - id: org_chart
+        type: attachment
+        prompt: The current organisation chart, if there is one
+      - id: decision_style
+        type: choice
+        prompt: How are decisions that cross departments made today?
+        options: [the owner decides, department heads agree, a committee, nobody is sure]
+
+  - section: Process owners and experts
+    questions:
+      - id: process_owners
+        type: list
+        prompt: Who owns each business function (decides how it should work, accepts changes to it)?
+        required: true
+        record: person
+        fields:
+          - {id: person, type: person, prompt: Process owner, required: true, role: process_owner}
+          - {id: function, type: text, prompt: Business function, required: true}
+          - {id: authority, type: boolean, prompt: "Can they accept work without asking someone else?"}
+      - id: smes
+        type: list
+        prompt: Who knows each function's actual work best?
+        required: true
+        record: person
+        fields:
+          - {id: person, type: person, prompt: Subject-matter expert, required: true, role: sme}
+          - {id: function, type: text, prompt: Business function, required: true}
+          - {id: expertise, type: longtext, prompt: What they know that nobody else does}
+          - id: availability
+            type: choice
+            prompt: Time they can give
+            options: [an hour a week, half a day a week, a day a week, more]
+          - {id: manager_agreed, type: boolean, prompt: "Has their manager agreed to that time?"}
+
+  - section: The implementation team
+    questions:
+      - id: implementation_lead
+        type: person
+        prompt: Who is the Implementation Lead?
+        required: true
+        role: implementation_lead
+      - id: solution_architect
+        type: person
+        prompt: Who is the Solution Architect (often the Implementation Lead)?
+        role: solution_architect
+      - id: engineers
+        type: list
+        prompt: Who are the Implementation Engineers?
+        record: person
+        fields:
+          - {id: person, type: person, prompt: Engineer, required: true, role: implementation_engineer}
+          - {id: focus, type: text, prompt: What they work on}

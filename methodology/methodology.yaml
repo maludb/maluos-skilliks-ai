@@ -1,26 +1,90 @@
-# The implementation methodology, as data. The application renders these
-# phases; nothing about a phase is written in code. Format: docs/methodology-format.md.
+# The methodology's data: what the application seeds into a new project. The discovery
+# questionnaire, the decisions it leads to, the project phases and the Definition of Done
+# live here; nothing about them is written in code. Format: docs/methodology-format.md.
+# The source is docs/maluos-implementation-methodology.md (version 1.0, 2026-12-08).
 # Check with: bin/skilliks validate
-version: 1
+version: 2
 name: MaluOS implementation methodology
-status: draft   # the owner's six steps (2026-12-09); "not all inclusive", more to come
+status: draft   # regrouped from the first draft on 2026-12-09; the owner has not reviewed the questions
 
-# Kinds of record a survey can produce. Later phases refer to them
-# (a module's owner is a person; a person belongs to a department).
+# The human roles of the methodology (section 3). A person question may give its
+# answer one of these on the project; a decision names the role that owns it.
+# Module Specialist Agents are agent principals, not people, and are not listed.
+roles:
+  system_owner:            Owns goals, funding, scope, backlog order, hosting decisions and production authorization
+  process_owner:           Owns a business function's intended behaviour and accepts changes to it
+  sme:                     Explains the actual work, validates requirements, performs business tests
+  implementation_lead:     Coordinates the backlog, iterations, reviews and blockers
+  solution_architect:      Designs database, servers, inference, integration and application boundaries
+  platform_operator:       Installs and operates the environments
+  implementation_engineer: Configures, modifies, integrates, migrates, tests and prepares releases
+  business_user:           Supplies examples and feedback, tests daily tasks
+
+# Kinds of record an answer can produce. Later questions, the Charter and the
+# Blueprint pick from these instead of retyping.
 records:
-  person:       A stakeholder, subject-matter expert or owner, at the client or on the consulting team
-  site:         A place the client works from or keeps machines in
-  system:       An existing system the project must replace, keep or integrate with
-  node:         A machine, on-premises or in a cloud, that the installation will use
-  department:   A unit of the client's business
-  module:       A unit of the project with one owner and its own scope
-  environment:  An installed copy of the core application
-  sprint:       A time-boxed unit of delivery
+  person:      Someone at the customer or on the consulting team
+  department:  A unit of the customer's business
+  workflow:    A business workflow the implementation must support
+  site:        A place the customer works from or keeps machines in
+  component:   A database server, application server, inference node or other machine
+  system:      An existing system, to be replaced, retained and integrated, or left alone
+  module:      A selected MaluOS Business application, with its owner, SME and module agent
 
-phases:
-  - phases/01-stakeholders.yaml
-  - phases/02-topology.yaml
-  - phases/03-business-structure.yaml
-  - phases/04-modules.yaml
-  - phases/05-core-install.yaml
-  - phases/06-sprints.yaml
+# The questionnaire, in order (specification DIS-01).
+areas:
+  - discovery/01-goals.yaml
+  - discovery/02-people.yaml
+  - discovery/03-hosting.yaml
+  - discovery/04-topology.yaml
+  - discovery/05-inference.yaml
+  - discovery/06-applications.yaml
+  - discovery/07-integrations.yaml
+  - discovery/08-operations.yaml
+  - discovery/09-readiness.yaml
+
+# A project's phase (specification 2.3). Moving on is an explicit human action; the
+# application shows these checks and which are unmet, and does not forbid going back.
+project_phases:
+  - key: discovery
+    title: Discovery
+    steps: [1, 2, 3]
+    ready_when:
+      - A System Owner is named and has an account
+      - The Implementation Charter is approved by the System Owner
+      - The deployment profile, server architecture and inference decisions are approved
+      - The application portfolio is approved, each application with a process owner
+      - The installation plan is generated and has no unresolved blocker
+  - key: foundation
+    title: Foundation
+    steps: [4]
+    ready_when:
+      - The installation checks are recorded as observed, not planned
+      - The project has been handed over to the customer's installation, or the System Owner has chosen to stay
+      - The System Owner and every process owner can sign in
+      - A backup has been restored successfully
+      - The Definition of Done and the delegated approval rules are agreed
+  - key: implementation
+    title: Implementation
+    steps: [5, 6, 7, 8]
+    ready_when:
+      - Every backlog item required for launch is released and verified
+      - Every module has an approved Knowledge and Operations Guide
+      - The System Owner has authorized production use
+  - key: operation
+    title: Operation
+    steps: [8]
+    ready_when:
+      - The System Owner has decided to close the project
+  - key: archived
+    title: Archived
+
+# Seeded into each project (specification VAL-02). A project may change its copy
+# with the System Owner's approval.
+definition_of_done:
+  - Acceptance criteria have been demonstrated
+  - Relevant technical, integration and access tests pass
+  - Required business acceptance is recorded
+  - Configuration and user and operating documentation reflect the change
+  - Deployment and recovery instructions are sufficient for the change
+  - No unresolved issue prevents its intended use

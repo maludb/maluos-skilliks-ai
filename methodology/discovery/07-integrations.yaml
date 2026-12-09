@@ -1,0 +1,65 @@
+key: integrations
+order: 7
+title: Retained systems and integrations
+purpose: >
+  The systems that are not being replaced, which system is the authority
+  for each kind of data exchanged, and the data to be carried over. Known
+  here because it affects architecture and scope; the detailed integration
+  requirements are backlog items (methodology step 6).
+produces: [system]
+decisions:
+  - id: retained_systems
+    question: Which systems are retained, and which system is the authority for each exchanged data category?
+    owner: system_owner
+    record: blueprint
+    informed_by: [existing_systems, data_authority]
+  - id: migration_scope
+    question: Which data is carried over, from where, and who verifies it?
+    owner: system_owner
+    record: blueprint
+    informed_by: [data_to_migrate]
+
+survey:
+  - section: Existing systems
+    questions:
+      - id: existing_systems
+        type: list
+        prompt: Which existing systems does the implementation replace, keep or connect to?
+        required: true
+        record: system
+        fields:
+          - {id: name, type: text, prompt: System, required: true}
+          - id: fate
+            type: choice
+            prompt: What happens to it
+            required: true
+            options: [replace, keep and integrate, keep untouched, retire]
+          - {id: owner, type: person, prompt: Who runs it today}
+          - {id: vendor, type: text, prompt: Vendor and version}
+          - id: direction
+            type: choice
+            prompt: "If integrated, which way does data flow?"
+            options: [into MaluOS, out of MaluOS, both ways]
+          - id: method
+            type: choice
+            prompt: "If integrated, how can it exchange data?"
+            options: [an API, files, a database connection, by hand, not known]
+      - id: data_authority
+        type: list
+        prompt: For each kind of data exchanged with a retained system, which system is the authority?
+        fields:
+          - {id: data, type: text, prompt: "Data category (customers, items, invoices)", required: true}
+          - {id: authority, type: text, prompt: The system that owns it, required: true}
+          - {id: timing, type: text, prompt: "How fresh it must be (immediately, nightly)"}
+          - {id: on_failure, type: longtext, prompt: What should happen when the exchange fails}
+
+  - section: Migration
+    questions:
+      - id: data_to_migrate
+        type: list
+        prompt: Which data must be carried over from existing systems?
+        fields:
+          - {id: data, type: text, prompt: Data, required: true}
+          - {id: source, type: text, prompt: From which system}
+          - {id: history, type: text, prompt: How far back}
+          - {id: verifier, type: person, prompt: Who checks the result}

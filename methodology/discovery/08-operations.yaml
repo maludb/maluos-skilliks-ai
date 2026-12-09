@@ -1,0 +1,63 @@
+key: operations
+order: 8
+title: Operations and recovery
+purpose: >
+  How the system is kept running: backups and what a recovery must
+  achieve, updates, monitoring, support, and who holds the administrator's
+  credentials. Recovery targets are the customer's own; none is assumed.
+decisions:
+  - id: recovery_objectives
+    question: How much data may be lost, how long may the system be down, and who proves a restore?
+    owner: system_owner
+    record: blueprint
+    informed_by: [backup_today, acceptable_data_loss, recovery_time, backup_owner, restore_test]
+  - id: support_coverage
+    question: Who supports the system, during which hours, and how are incidents raised?
+    owner: system_owner
+    record: blueprint
+    informed_by: [support_hours, support_provider, update_window]
+
+survey:
+  - section: Backup and recovery
+    questions:
+      - id: backup_today
+        type: longtext
+        prompt: How are backups taken today?
+      - id: backup_owner
+        type: person
+        prompt: Who will be responsible for backups?
+        required: true
+      - id: acceptable_data_loss
+        type: number
+        unit: hours
+        prompt: After a failure, how many hours of work may be lost at most?
+        required: true
+      - id: recovery_time
+        type: number
+        unit: hours
+        prompt: After a failure, within how many hours must the system be working again?
+        required: true
+      - id: restore_test
+        type: choice
+        prompt: How often is a restore proven?
+        options: [at installation only, every quarter, every month]
+
+  - section: Running it
+    questions:
+      - id: support_hours
+        type: text
+        prompt: During which hours must support be available?
+      - id: support_provider
+        type: choice
+        prompt: Who provides support?
+        options: [the consultant, a service provider, the customer's own staff, a mix]
+      - id: update_window
+        type: text
+        prompt: When may updates and releases be applied (the operating window)?
+      - id: monitoring
+        type: longtext
+        prompt: Who must be told, and how, when something fails?
+      - id: admin_holder
+        type: person
+        prompt: Who at the customer holds the administrator's credentials?
+        required: true

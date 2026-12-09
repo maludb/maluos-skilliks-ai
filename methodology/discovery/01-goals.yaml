@@ -1,0 +1,97 @@
+key: goals
+order: 1
+title: Business goals
+purpose: >
+  What the customer wants from the implementation, how success will be
+  measured, what is in scope first, and what constrains it. These answers
+  become the Implementation Charter.
+produces: [workflow]
+decisions:
+  - id: business_goal
+    question: What outcome should the implementation accomplish, and how is it measured?
+    owner: system_owner
+    record: charter
+    informed_by: [project_goal, project_trigger, success_measures]
+  - id: initial_scope
+    question: Which business functions are in the initial scope, and which are deferred?
+    owner: system_owner
+    record: charter
+    informed_by: [essential_workflows, deferred_scope]
+  - id: constraints
+    question: Which budget, dates and operating restrictions bind the implementation?
+    owner: system_owner
+    record: charter
+    informed_by: [target_date, budget_known, budget_range, operating_restrictions, known_risks]
+
+survey:
+  - section: The company
+    questions:
+      - id: client_name
+        type: text
+        prompt: What is the legal name of the company?
+        required: true
+      - id: client_industry
+        type: text
+        prompt: What business is the company in?
+      - id: client_headcount
+        type: choice
+        prompt: How many people work there?
+        options: [1-10, 11-50, 51-200, 201-500, more than 500]
+      - id: legal_entities
+        type: longtext
+        prompt: Is the business one company or several? List the entities and how they relate.
+
+  - section: Goal and success
+    questions:
+      - id: project_goal
+        type: longtext
+        prompt: In the owner's words, what should be different when this implementation is working?
+        required: true
+      - id: project_trigger
+        type: longtext
+        prompt: Why now? What event or deadline started this?
+      - id: success_measures
+        type: list
+        prompt: Which measures define success?
+        required: true
+        fields:
+          - {id: measure, type: text, prompt: Measure, required: true}
+          - {id: baseline, type: text, prompt: "Where it stands today, if known"}
+          - {id: target, type: text, prompt: Target}
+          - {id: reviewer, type: person, prompt: Who reviews it}
+
+  - section: Scope
+    questions:
+      - id: essential_workflows
+        type: list
+        prompt: Which workflows are essential (the business cannot run acceptably without them)?
+        required: true
+        record: workflow
+        fields:
+          - {id: name, type: text, prompt: Workflow, required: true}
+          - {id: departments, type: text, prompt: Departments involved}
+          - {id: owner, type: person, prompt: Who owns it}
+          - {id: pain, type: longtext, prompt: Where it hurts today}
+          - {id: example, type: attachment, prompt: A representative document or transaction}
+      - id: deferred_scope
+        type: longtext
+        prompt: What is explicitly out of scope, or left for later?
+
+  - section: Constraints
+    questions:
+      - id: target_date
+        type: date
+        prompt: Is there a date the system must be in use by?
+      - id: budget_known
+        type: boolean
+        prompt: Is a budget approved?
+      - id: budget_range
+        type: text
+        prompt: What is the approved budget or range?
+        when: {question: budget_known, is: true}
+      - id: operating_restrictions
+        type: longtext
+        prompt: Which periods or operations must not be disturbed (month end, a season, a shift)?
+      - id: known_risks
+        type: longtext
+        prompt: What could stop this implementation, as the owner sees it today?

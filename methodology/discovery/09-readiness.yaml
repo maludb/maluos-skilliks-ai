@@ -1,0 +1,59 @@
+key: readiness
+order: 9
+title: Delivery readiness
+purpose: >
+  How the work will run once the baseline is installed: the iteration
+  cadence, who reviews and accepts, how urgent work is handled, and what
+  "done" means. These answers complete the Charter's working and quality
+  agreements.
+decisions:
+  - id: working_agreement
+    question: What are the iteration length, the reviews, and the handling of urgent work?
+    owner: system_owner
+    record: charter
+    informed_by: [iteration_length, refinement_slot, review_attendees, urgent_work, owner_availability]
+  - id: quality_agreement
+    question: Does the customer adopt the standard Definition of Done, and with which additions?
+    owner: system_owner
+    record: charter
+    informed_by: [definition_of_done_additions]
+  - id: approval_routes
+    question: Which changes may a process owner accept and a delegate release, and which need the System Owner?
+    owner: system_owner
+    record: charter
+    informed_by: [routine_release, status_report]
+
+survey:
+  - section: Cadence
+    questions:
+      - id: iteration_length
+        type: choice
+        prompt: How long is an iteration?
+        required: true
+        options: [one week, two weeks, another agreed length]
+      - id: owner_availability
+        type: choice
+        prompt: How often can the System Owner meet the implementation team?
+        options: [daily, twice a week, weekly, every two weeks]
+      - id: refinement_slot
+        type: text
+        prompt: When is the weekly backlog refinement (about thirty minutes)?
+      - id: review_attendees
+        type: longtext
+        prompt: Who attends the demonstration and review?
+      - id: urgent_work
+        type: longtext
+        prompt: When urgent work arrives mid-iteration, who agrees what is displaced?
+
+  - section: Quality and approval
+    questions:
+      - id: definition_of_done_additions
+        type: longtext
+        prompt: What does the customer add to the standard Definition of Done, and why?
+      - id: routine_release
+        type: boolean
+        prompt: May routine changes be released under a recorded delegation, without the System Owner each time?
+      - id: status_report
+        type: choice
+        prompt: How often does the System Owner get a written status?
+        options: [every iteration, weekly, monthly]

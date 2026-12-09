@@ -1,0 +1,88 @@
+key: inference
+order: 5
+title: Inference
+purpose: >
+  Where the models run and what they may be given: local and cloud
+  sources, the data that may leave the premises, when cloud escalation is
+  allowed, what it may cost, and what happens in an outage. Methodology
+  step 2. Storing data on premises does not mean it is processed there.
+decisions:
+  - id: inference_sources
+    question: Which local and cloud inference sources are used, and how is work routed between them?
+    owner: system_owner
+    record: blueprint
+    informed_by: [inference_sources, api_providers, gpu_hardware, routing_rules]
+  - id: cloud_data_boundary
+    question: Which categories of data may be sent to a cloud model, and which never?
+    owner: system_owner
+    record: blueprint
+    informed_by: [cloud_permitted_data, data_residency, regulations, redaction_needs]
+  - id: inference_spend
+    question: What are the spending limits for paid inference, and who approves an exception?
+    owner: system_owner
+    record: blueprint
+    informed_by: [monthly_inference_limit, escalation_approval]
+  - id: inference_outage
+    question: How does the system behave when inference is unavailable?
+    owner: solution_architect
+    record: blueprint
+    informed_by: [outage_behaviour]
+
+survey:
+  - section: Sources
+    questions:
+      - id: inference_sources
+        type: choice
+        prompt: Where will the models run?
+        required: true
+        options: [local inference, cloud inference, local with cloud escalation]
+      - id: api_providers
+        type: multi
+        prompt: Which model providers?
+        when: {question: inference_sources, in: [cloud inference, local with cloud escalation]}
+        options: [Anthropic, OpenAI, Google, Ollama cloud, other]
+      - id: gpu_hardware
+        type: longtext
+        prompt: What GPU hardware exists or will be bought?
+        when: {question: inference_sources, in: [local inference, local with cloud escalation]}
+      - id: routing_rules
+        type: longtext
+        prompt: Which kinds of work go to a local model and which may be escalated to a cloud model?
+        when: {question: inference_sources, is: local with cloud escalation}
+
+  - section: Permitted data
+    questions:
+      - id: data_residency
+        type: longtext
+        prompt: Which data may never leave the customer's premises or country?
+        required: true
+      - id: cloud_permitted_data
+        type: longtext
+        prompt: Which categories of data may be included in a prompt sent to a cloud model?
+        required: true
+        when: {question: inference_sources, in: [cloud inference, local with cloud escalation]}
+      - id: redaction_needs
+        type: longtext
+        prompt: What must be removed or masked before anything is sent out?
+        when: {question: inference_sources, in: [cloud inference, local with cloud escalation]}
+      - id: regulations
+        type: multi
+        prompt: Which rules apply to the customer's data?
+        options: [GDPR, HIPAA, PCI DSS, SOC 2, ISO 27001, an industry regulator, none known]
+
+  - section: Cost and outages
+    questions:
+      - id: monthly_inference_limit
+        type: number
+        unit: USD per month
+        prompt: What is the most that may be spent on paid inference in a month?
+        when: {question: inference_sources, in: [cloud inference, local with cloud escalation]}
+      - id: escalation_approval
+        type: choice
+        prompt: Who must approve a cloud escalation?
+        when: {question: inference_sources, is: local with cloud escalation}
+        options: [nobody within the agreed rules, the consultant, the System Owner]
+      - id: outage_behaviour
+        type: choice
+        prompt: When inference is unavailable, what should agent work do?
+        options: [wait in a queue, fall back to manual work, both]

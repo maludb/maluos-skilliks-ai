@@ -1,0 +1,59 @@
+key: applications
+order: 6
+title: Applications
+purpose: >
+  The MaluOS Business applications chosen from the library as the working
+  starting point, each with a process owner, an SME and a module agent.
+  Methodology step 3. Choosing an application is not evidence that it is
+  installed.
+produces: [module]
+decisions:
+  - id: application_portfolio
+    question: Which applications make up the initial portfolio, and in which order are they taken up?
+    owner: system_owner
+    record: blueprint
+    informed_by: [applications, first_application, application_dependencies]
+  - id: agent_assignments
+    question: Which module agent serves each application, and who is its escalation human?
+    owner: solution_architect
+    record: blueprint
+    informed_by: [applications, agent_limits]
+
+survey:
+  - section: The portfolio
+    questions:
+      - id: applications
+        type: list
+        prompt: Which applications does the customer start from?
+        required: true
+        record: module
+        fields:
+          - {id: name, type: text, prompt: "Application, as the catalog names it", required: true}
+          - {id: version, type: text, prompt: Version}
+          - {id: process_owner, type: person, prompt: Process owner, required: true, role: process_owner}
+          - {id: sme, type: person, prompt: Subject-matter expert, role: sme}
+          - {id: workflows, type: text, prompt: Essential workflows it serves}
+          - {id: scope, type: longtext, prompt: What it will be used for, required: true}
+          - {id: out_of_scope, type: longtext, prompt: What it will not be used for}
+          - {id: replaces, type: text, prompt: "The existing system it replaces, if any"}
+          - {id: agent, type: text, prompt: Module agent}
+          - {id: agent_escalation, type: person, prompt: Who the agent escalates to}
+      - id: uncovered_workflows
+        type: longtext
+        prompt: Which essential workflows does no library application cover?
+
+  - section: Order and dependencies
+    questions:
+      - id: first_application
+        type: text
+        prompt: Which application is demonstrated and refined first, and why?
+        required: true
+      - id: application_dependencies
+        type: longtext
+        prompt: Which applications depend on another being in place?
+
+  - section: Agents
+    questions:
+      - id: agent_limits
+        type: longtext
+        prompt: What must an agent never do without a person, in any application?
