@@ -38,7 +38,7 @@ function find_health(PDO $pdo): array
         'methodology_version' => ($v = $one('SELECT max(version) FROM methodology_versions')) === null ? null : (int) $v,
         'instance_uuid' => (string) $one('SELECT instance_uuid FROM instance_identity WHERE id = 1'),
         'instance_has_key' => (bool) $one('SELECT public_key IS NOT NULL FROM instance_identity WHERE id = 1'),
-        'tables' => (int) $one("SELECT count(*) FROM information_schema.tables WHERE table_schema = 'public' AND table_type = 'BASE TABLE'"),
+        'migration' => (string) ($one("SELECT max(filename) FROM schema_migrations") ?: ''),
         'ingest_lag' => (int) $one('SELECT (SELECT COALESCE(max(id), 0) FROM activity_log) - (SELECT last_id FROM activity_ingest_state WHERE id = 1)'),
         'directory' => ['last_run_at' => $sync['last_run_at'] ?? null, 'synced' => ($sync['next_cursor'] ?? null) !== null, 'error' => $sync['last_error'] ?? null],
         'email_queued' => (int) $one("SELECT count(*) FROM notification_outbox WHERE status = 'queued'"),

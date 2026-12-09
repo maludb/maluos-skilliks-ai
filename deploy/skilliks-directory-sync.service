@@ -7,4 +7,6 @@ Type=oneshot
 User=www-data
 Group=www-data
 WorkingDirectory=/srv/apps/skilliks
+# The installation's key for handoffs is made here, once, by the application's own user (bin/seed.php).
+ExecStartPre=-/usr/bin/php /srv/apps/skilliks/bin/seed.php --key-only
 ExecStart=/usr/bin/php /srv/apps/skilliks/bin/directory_sync.php

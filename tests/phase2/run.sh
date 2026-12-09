@@ -24,7 +24,11 @@ cleanup() {
 trap cleanup EXIT
 
 sudo -n -u postgres createdb "$DB"
-for f in db/*.sql; do "${PG[@]}" -d "$DB" -f "$f" >/dev/null; done
+# As the kernel's installer does it: the provision script, as root, before any config exists. Twice (INS-02).
+p1=$(sudo -n env DB_NAME="$DB" DB_RW_ROLE=skilliks_rw APP_DIR="$TMP/no-app" bash deploy/os-provision.sh 2>&1)
+p2=$(sudo -n env DB_NAME="$DB" DB_RW_ROLE=skilliks_rw APP_DIR="$TMP/no-app" bash deploy/os-provision.sh 2>&1)
+case "$p1" in *"17 migration(s) applied"*"loaded methodology version 2"*) ok "provision applies the migrations and loads the methodology";; *) bad "provision: $p1";; esac
+case "$p2" in *"0 migration(s) applied"*"version 2 is already loaded"*) ok "a second provision applies nothing";; *) bad "second provision: $p2";; esac
 PW=$(openssl rand -hex 16)
 # A login for this run only, with the writer's privileges; the real role's password is the installer's.
 "${PG[@]}" -d "$DB" -c "CREATE ROLE $ROLE LOGIN PASSWORD '$PW' IN ROLE skilliks_rw" >/dev/null
@@ -38,9 +42,10 @@ sql() { "${PG[@]}" -At -d "$DB" -c "$1"; }
 
 # --- the seed is idempotent and needs no inference (INS-02, AT-04) ---
 first=$(php bin/seed.php 2>&1); second=$(php bin/seed.php 2>&1)
-case "$first" in *"loaded methodology version"*"created the installation key"*"set the mode to consultant"*) ok "seed loads the methodology, the key and the mode";; *) bad "first seed: $first";; esac
+case "$first" in *"created the installation key"*"set the mode to consultant"*) ok "the application's own seed makes the key and sets the mode";; *) bad "first seed: $first";; esac
 check "a second seed does nothing" "$second" "seed: nothing to do."
 check "one methodology version" "$(sql 'SELECT count(*) FROM methodology_versions')" 1
+check "17 migrations recorded" "$(sql 'SELECT count(*) FROM schema_migrations')" 17
 check "79 questions in the loaded methodology" "$(sql "SELECT sum(jsonb_array_length(s->'questions')) FROM methodology_versions, jsonb_array_elements(document->'areas') a, jsonb_array_elements(a->'survey') s")" 79
 check "the key file is private" "$(stat -c %a "$TMP/instance.key")" 600
 check "no private key in the database" "$(sql "SELECT count(*) FROM instance_identity WHERE private_key_ref LIKE '%instance.key' AND public_key IS NOT NULL")" 1

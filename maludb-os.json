@@ -171,7 +171,6 @@
           "activity_search"
         ],
         "Actions MCP": [
-          "agent_assign",
           "agent_run_report",
           "evidence_attach",
           "message_post",

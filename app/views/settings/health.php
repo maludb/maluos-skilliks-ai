@@ -8,7 +8,7 @@ $count = static fn (int $n, bool $bad = false): array => [(string) $n, $n === 0 
     <div class="row"><div class="col-lg-8"><div class="card" id="health-card"><div class="card-body p-0">
         <div class="table-responsive"><table class="table mb-0" id="health-table"><tbody>
             <?= $row('methodology', 'Methodology version loaded', $h['methodology_version'] === null ? 'not seeded' : (string) $h['methodology_version'], $h['methodology_version'] === null ? 'danger' : 'success') ?>
-            <?= $row('tables', 'Tables in the schema', (string) $h['tables']) ?>
+            <?= $row('migration', 'Latest migration applied', $h['migration'] !== '' ? $h['migration'] : 'unknown', $h['migration'] !== '' ? 'success' : 'warning') ?>
             <?= $row('instance', 'Installation identity', substr($h['instance_uuid'], 0, 8) . '… ' . ($h['instance_has_key'] ? 'with a key' : 'no key yet'), $h['instance_has_key'] ? 'success' : 'warning') ?>
             <?= $row('directory', 'Directory sync', $h['directory']['error'] !== null ? 'error' : ($h['directory']['synced'] ? 'last run ' . format_ts($h['directory']['last_run_at'], $tz) : 'never run'), $h['directory']['error'] !== null ? 'danger' : ($h['directory']['synced'] ? 'success' : 'warning')) ?>
             <?= $row('ingest', 'Activity rows waiting for the memory', ...$count($h['ingest_lag'])) ?>
